@@ -1,0 +1,70 @@
+# Общие файлы сборки C/C++
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.pch
+*.pdb
+
+# Файлы зависимостей/кэша компилятора
+*.d
+*.gcno
+*.gcda
+*.gcov
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# Локальные каталоги сборки
+build/
+build-*/
+*/build/
+cmake-build-*/
+
+# Qt / qmake
+*.pro.user
+*.qbs.user
+*.qmlc
+*.jsc
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.qm
+.qmake.stash
+
+# Qt Creator
+*.autosave
+*.creator.user
+*.creator.user.*
+*.creator.workspace
+
+# IDE / редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Логи и временные файлы
+*.log
+logs/
+*.tmp
+tmp/

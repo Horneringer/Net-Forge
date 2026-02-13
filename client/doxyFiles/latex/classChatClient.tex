@@ -1,0 +1,286 @@
+\hypertarget{classChatClient}{}\doxysection{Chat\+Client Class Reference}
+\label{classChatClient}\index{ChatClient@{ChatClient}}
+
+
+\mbox{\hyperlink{classChatClient}{Chat\+Client}} -\/ класс клиента. Подключение к серверу с помощью QTcp\+Socket. Отправляет/принимает и обрабатывает сообщения для для дальнейшего отображения  
+
+
+
+
+{\ttfamily \#include $<$Chat\+Client.\+hpp$>$}
+
+
+
+Inheritance diagram for Chat\+Client\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=148pt]{classChatClient__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Chat\+Client\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=148pt]{classChatClient__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classChatClient_a83330404b24a4ea2923730de5e02742b}\label{classChatClient_a83330404b24a4ea2923730de5e02742b}} 
+void \mbox{\hyperlink{classChatClient_a83330404b24a4ea2923730de5e02742b}{on\+Connected}} ()
+\begin{DoxyCompactList}\small\item\em on\+Connected -\/ слот, срабатывающий при подключении клиента \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classChatClient_a77b83eab985fe19e468297d75289dd50}\label{classChatClient_a77b83eab985fe19e468297d75289dd50}} 
+void \mbox{\hyperlink{classChatClient_a77b83eab985fe19e468297d75289dd50}{on\+Disconnected}} ()
+\begin{DoxyCompactList}\small\item\em on\+Connected -\/ слот, срабатывающий при отключении клиента \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classChatClient_a54aa0baa120e4c950bf244fedfdef8b4}\label{classChatClient_a54aa0baa120e4c950bf244fedfdef8b4}} 
+void \mbox{\hyperlink{classChatClient_a54aa0baa120e4c950bf244fedfdef8b4}{on\+Ready\+Read}} ()
+\begin{DoxyCompactList}\small\item\em on\+Ready\+Read -\/ слот построчного чтения и разбора сообщения \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classChatClient_a0d8baf6488180dead2d715b75cc78075}\label{classChatClient_a0d8baf6488180dead2d715b75cc78075}} 
+void {\bfseries message\+Received} (const QString \&text)
+\item 
+\mbox{\Hypertarget{classChatClient_af0c5f6415bf92fa979743c193a62590d}\label{classChatClient_af0c5f6415bf92fa979743c193a62590d}} 
+void {\bfseries connection\+Changed} (bool connected)
+\item 
+\mbox{\Hypertarget{classChatClient_a5af3f174a53d5678b8b07ec4b251bb78}\label{classChatClient_a5af3f174a53d5678b8b07ec4b251bb78}} 
+void {\bfseries error\+Occurred} (const QString \&text)
+\item 
+\mbox{\Hypertarget{classChatClient_aa1c24b3dfa368e0ea982271ae49a6874}\label{classChatClient_aa1c24b3dfa368e0ea982271ae49a6874}} 
+void {\bfseries nickname\+Changed} ()
+\item 
+\mbox{\Hypertarget{classChatClient_a8c39138cc40ff2959c641c951e24ba14}\label{classChatClient_a8c39138cc40ff2959c641c951e24ba14}} 
+void {\bfseries port\+Changed} (quint16 port)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classChatClient_a8d20b3dd41d4f1f05e950db3262b68bc}\label{classChatClient_a8d20b3dd41d4f1f05e950db3262b68bc}} 
+{\bfseries Chat\+Client} (QObject $\ast$parent=nullptr)
+\item 
+bool \mbox{\hyperlink{classChatClient_ac5cdf8ee83c159def1595d5a1b093290}{is\+Connected}} () const
+\begin{DoxyCompactList}\small\item\em is\+Connected -\/ состояние клиента \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classChatClient_a5e56abe14f36b4bc7e4b83f4377de96d}{connect\+To\+Server}} (const QString \&host, quint16 port=0)
+\begin{DoxyCompactList}\small\item\em connect\+To\+Server -\/ метод для подключение к серверу чата \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classChatClient_a7b330b44768a35da67237031f454e015}\label{classChatClient_a7b330b44768a35da67237031f454e015}} 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classChatClient_a7b330b44768a35da67237031f454e015}{disconnect\+From\+Server}} ()
+\begin{DoxyCompactList}\small\item\em disconnect\+From\+Server -\/ отключение от сервера \end{DoxyCompactList}\item 
+Q\+\_\+\+INVOKABLE void \mbox{\hyperlink{classChatClient_a6a4e51065a31a499f09ca182619673e3}{send\+Message}} (const QString \&text)
+\begin{DoxyCompactList}\small\item\em send\+Message -\/ метод отправки сообщения \end{DoxyCompactList}\item 
+QString \mbox{\hyperlink{classChatClient_a3185d2f3bcd4679dae42cab6a73b2d2c}{get\+Nickname}} () const
+\begin{DoxyCompactList}\small\item\em get\+Nickname -\/ получение имени/ника клиента \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatClient_ad6d3e88f109ff9b06324617de2000c7d}{set\+Nickname}} (const QString \&nickname)
+\begin{DoxyCompactList}\small\item\em set\+Nickname -\/ установка имени/ника клиента \end{DoxyCompactList}\item 
+quint16 \mbox{\hyperlink{classChatClient_a1e1ff6d7c8302e0ad5d6985b3f4704d0}{get\+Port}} () const
+\begin{DoxyCompactList}\small\item\em get\+Port -\/ получение порта сервера \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatClient_a8a20006606723930d92ed8bdd7cc5ea2}{set\+Port}} (quint16 port)
+\begin{DoxyCompactList}\small\item\em set\+Port -\/ установка порта \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classChatClient_abeb4cc8343e1357d7cd82550b65de70f}\label{classChatClient_abeb4cc8343e1357d7cd82550b65de70f}} 
+bool {\bfseries connected}
+\item 
+\mbox{\Hypertarget{classChatClient_a750bc48b311b83919cfbd7b54288dc4c}\label{classChatClient_a750bc48b311b83919cfbd7b54288dc4c}} 
+QString {\bfseries nickname}
+\item 
+\mbox{\Hypertarget{classChatClient_a4f11345c170f3841e6c1c53dff6d61de}\label{classChatClient_a4f11345c170f3841e6c1c53dff6d61de}} 
+quint16 {\bfseries port}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Slots}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\Hypertarget{classChatClient_a970a88458edada63aef380751b49c93f}\label{classChatClient_a970a88458edada63aef380751b49c93f}} 
+void {\bfseries on\+Error\+Occured} (QAbstract\+Socket\+::\+Socket\+Error)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classChatClient_a0daa560903f80092bed05d3e93f9386d}{is\+\_\+connected}} = false
+\item 
+QTcp\+Socket $\ast$ \mbox{\hyperlink{classChatClient_ae737ea0f91b98a6f999ed081b0eb5be3}{client\+\_\+fd}}
+\item 
+QByte\+Array \mbox{\hyperlink{classChatClient_a0213089a3f38efd5f46295dd8f28bdac}{read\+\_\+buffer}}
+\item 
+QString \mbox{\hyperlink{classChatClient_a3f6b6f3fcefb734e5c03a7f631f21e31}{client\+Nickname}}
+\item 
+quint16 \mbox{\hyperlink{classChatClient_a028a7d752651da689d778d4ade56faf5}{server\+\_\+port}} = 5000
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\mbox{\hyperlink{classChatClient}{Chat\+Client}} -\/ класс клиента. Подключение к серверу с помощью QTcp\+Socket. Отправляет/принимает и обрабатывает сообщения для для дальнейшего отображения 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classChatClient_a5e56abe14f36b4bc7e4b83f4377de96d}\label{classChatClient_a5e56abe14f36b4bc7e4b83f4377de96d}} 
+\index{ChatClient@{ChatClient}!connectToServer@{connectToServer}}
+\index{connectToServer@{connectToServer}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{connectToServer()}{connectToServer()}}
+{\footnotesize\ttfamily void Chat\+Client\+::connect\+To\+Server (\begin{DoxyParamCaption}\item[{const QString \&}]{host,  }\item[{quint16}]{port = {\ttfamily 0} }\end{DoxyParamCaption})}
+
+
+
+connect\+To\+Server -\/ метод для подключение к серверу чата 
+
+
+\begin{DoxyParams}{Parameters}
+{\em host} & -\/ адрес сервера \\
+\hline
+{\em port} & -\/ номер порта, на котором слушает сервер, если не задан явно используется значение по умолчанию \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatClient_a3185d2f3bcd4679dae42cab6a73b2d2c}\label{classChatClient_a3185d2f3bcd4679dae42cab6a73b2d2c}} 
+\index{ChatClient@{ChatClient}!getNickname@{getNickname}}
+\index{getNickname@{getNickname}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{getNickname()}{getNickname()}}
+{\footnotesize\ttfamily QString Chat\+Client\+::get\+Nickname (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+get\+Nickname -\/ получение имени/ника клиента 
+
+\begin{DoxyReturn}{Returns}
+имя/ник клиента 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classChatClient_a1e1ff6d7c8302e0ad5d6985b3f4704d0}\label{classChatClient_a1e1ff6d7c8302e0ad5d6985b3f4704d0}} 
+\index{ChatClient@{ChatClient}!getPort@{getPort}}
+\index{getPort@{getPort}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{getPort()}{getPort()}}
+{\footnotesize\ttfamily quint16 Chat\+Client\+::get\+Port (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+get\+Port -\/ получение порта сервера 
+
+\begin{DoxyReturn}{Returns}
+порт 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classChatClient_ac5cdf8ee83c159def1595d5a1b093290}\label{classChatClient_ac5cdf8ee83c159def1595d5a1b093290}} 
+\index{ChatClient@{ChatClient}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{isConnected()}{isConnected()}}
+{\footnotesize\ttfamily bool Chat\+Client\+::is\+Connected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+is\+Connected -\/ состояние клиента 
+
+\begin{DoxyReturn}{Returns}
+true, если подключен, иначе false 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classChatClient_a6a4e51065a31a499f09ca182619673e3}\label{classChatClient_a6a4e51065a31a499f09ca182619673e3}} 
+\index{ChatClient@{ChatClient}!sendMessage@{sendMessage}}
+\index{sendMessage@{sendMessage}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{sendMessage()}{sendMessage()}}
+{\footnotesize\ttfamily void Chat\+Client\+::send\+Message (\begin{DoxyParamCaption}\item[{const QString \&}]{text }\end{DoxyParamCaption})}
+
+
+
+send\+Message -\/ метод отправки сообщения 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & -\/ текст сообщения \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatClient_ad6d3e88f109ff9b06324617de2000c7d}\label{classChatClient_ad6d3e88f109ff9b06324617de2000c7d}} 
+\index{ChatClient@{ChatClient}!setNickname@{setNickname}}
+\index{setNickname@{setNickname}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{setNickname()}{setNickname()}}
+{\footnotesize\ttfamily void Chat\+Client\+::set\+Nickname (\begin{DoxyParamCaption}\item[{const QString \&}]{nickname }\end{DoxyParamCaption})}
+
+
+
+set\+Nickname -\/ установка имени/ника клиента 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nickname} & -\/ имя/ник клиента \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatClient_a8a20006606723930d92ed8bdd7cc5ea2}\label{classChatClient_a8a20006606723930d92ed8bdd7cc5ea2}} 
+\index{ChatClient@{ChatClient}!setPort@{setPort}}
+\index{setPort@{setPort}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{setPort()}{setPort()}}
+{\footnotesize\ttfamily void Chat\+Client\+::set\+Port (\begin{DoxyParamCaption}\item[{quint16}]{port }\end{DoxyParamCaption})}
+
+
+
+set\+Port -\/ установка порта 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & -\/ значение порта сервера \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classChatClient_ae737ea0f91b98a6f999ed081b0eb5be3}\label{classChatClient_ae737ea0f91b98a6f999ed081b0eb5be3}} 
+\index{ChatClient@{ChatClient}!client\_fd@{client\_fd}}
+\index{client\_fd@{client\_fd}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{client\_fd}{client\_fd}}
+{\footnotesize\ttfamily QTcp\+Socket$\ast$ Chat\+Client\+::client\+\_\+fd\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & -\/ указатель на сокет клиента \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatClient_a3f6b6f3fcefb734e5c03a7f631f21e31}\label{classChatClient_a3f6b6f3fcefb734e5c03a7f631f21e31}} 
+\index{ChatClient@{ChatClient}!clientNickname@{clientNickname}}
+\index{clientNickname@{clientNickname}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{clientNickname}{clientNickname}}
+{\footnotesize\ttfamily QString Chat\+Client\+::client\+Nickname\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+Nickname} & -\/ имя/ник подключившегося клиента \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatClient_a0daa560903f80092bed05d3e93f9386d}\label{classChatClient_a0daa560903f80092bed05d3e93f9386d}} 
+\index{ChatClient@{ChatClient}!is\_connected@{is\_connected}}
+\index{is\_connected@{is\_connected}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{is\_connected}{is\_connected}}
+{\footnotesize\ttfamily bool Chat\+Client\+::is\+\_\+connected = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em is\+\_\+connected} & -\/ флаг подключения клиента \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatClient_a0213089a3f38efd5f46295dd8f28bdac}\label{classChatClient_a0213089a3f38efd5f46295dd8f28bdac}} 
+\index{ChatClient@{ChatClient}!read\_buffer@{read\_buffer}}
+\index{read\_buffer@{read\_buffer}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{read\_buffer}{read\_buffer}}
+{\footnotesize\ttfamily QByte\+Array Chat\+Client\+::read\+\_\+buffer\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em read\+\_\+buffer} & -\/ буфер для накопления данных между вызывами \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatClient_a028a7d752651da689d778d4ade56faf5}\label{classChatClient_a028a7d752651da689d778d4ade56faf5}} 
+\index{ChatClient@{ChatClient}!server\_port@{server\_port}}
+\index{server\_port@{server\_port}!ChatClient@{ChatClient}}
+\doxysubsubsection{\texorpdfstring{server\_port}{server\_port}}
+{\footnotesize\ttfamily quint16 Chat\+Client\+::server\+\_\+port = 5000\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em server\+\_\+port} & -\/ порт сервера по умолчанию \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Chat\+Client.\+hpp\item 
+Chat\+Client.\+cpp\end{DoxyCompactItemize}
