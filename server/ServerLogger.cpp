@@ -43,6 +43,14 @@ void ServerLogger::log(const std::string logText)
 	}
 }
 
+void ServerLogger::logErrno(const std::string& context)
+{
+	// std::error_code - пара: код и категорию ошибки
+	std::error_code ec(errno, std::generic_category());
+	//получение описания конкретного кода в категории
+	log(context + ": " + ec.message() + "\n");
+}
+
 ServerLogger& ServerLogger::getInstance()
 {
 	/*!

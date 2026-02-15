@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['serverlogger_2ehpp_19',['ServerLogger.hpp',['../ServerLogger_8hpp.html',1,'']]]
+  ['chatserver_2ehpp_41',['chatServer.hpp',['../chatServer_8hpp.html',1,'']]]
 ];

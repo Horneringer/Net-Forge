@@ -1,0 +1,40 @@
+\hypertarget{EpollNetEngine_8hpp}{}\doxysection{Epoll\+Net\+Engine.\+hpp File Reference}
+\label{EpollNetEngine_8hpp}\index{EpollNetEngine.hpp@{EpollNetEngine.hpp}}
+{\ttfamily \#include \char`\"{}INet\+Engine.\+hpp\char`\"{}}\newline
+{\ttfamily \#include $<$cerrno$>$}\newline
+{\ttfamily \#include $<$csignal$>$}\newline
+{\ttfamily \#include $<$cstring$>$}\newline
+{\ttfamily \#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$netinet/in.\+h$>$}\newline
+{\ttfamily \#include $<$sys/epoll.\+h$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+Include dependency graph for Epoll\+Net\+Engine.\+hpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{EpollNetEngine_8hpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}}
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} — класс, представляющий конкретную реализацию сетевого движка на базе epoll (Linux). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\hypertarget{ServerLogger_8hpp_includes}{}\doxysubsection{Подключаемые заголовки}\label{ServerLogger_8hpp_includes}
+
+\begin{DoxyItemize}
+\item $<$cerrno$>$ -\/ средства для обработки сигналов, передаваемых ОС(SIGINT, SIGSEGV, SIGABRT и т.\+д.)
+\item $<$cstring$>$ — для текста ошибки (std\+::strerror)
+\item $<$fcntl.\+h$>$ -\/ для управления открытым дескриптором
+\item $<$functional$>$
+\item $<$netinet/in.\+h$>$ — для работы со структурой адреса сокета
+\item $<$sys/epoll.\+h$>$ -\/ для работы с epoll
+\item $<$unistd.\+h$>$ — для использования системных вызовов (close и др.) 
+\end{DoxyItemize}

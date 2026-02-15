@@ -6,10 +6,12 @@
  *
  * @section includes Подключаемые заголовки
  * - <chrono> - для точного измерения времени, работы с временными интервалами
+ * - <fstream> - библиотека для работы с файловыми потоками
  * - <iomanip> - для форматирования данных при вводе и выводе в потоки
  * - <sstream> - библиотека потокового ввода-вывода, работающая со строками в
  * памяти
- * <fstream> - библиотека для работы с файловыми потоками
+ * - <system_error> - для унифицированного представления и обработки ошибок
+ * низкоуровневых системных вызовов
  */
 
 #include <chrono>
@@ -17,6 +19,7 @@
 #include <iomanip>
 #include <iostream>
 #include <sstream>
+#include <system_error>
 
 class ServerLogger
 {
@@ -38,6 +41,13 @@ public:
 	 * @param logText - текст лога
 	 */
 	void log(const std::string logText);
+
+	/*!
+	 * @brief logErrno - метод, реализующий потокобезопасный способ получения
+	 * ошибки
+	 * @param context - контекст системного вызова
+	 */
+	void logErrno(const std::string& context);
 
 private:
 

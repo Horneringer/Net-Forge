@@ -2,7 +2,7 @@
 \label{classchatServer}\index{chatServer@{chatServer}}
 
 
-The \mbox{\hyperlink{classchatServer}{chat\+Server}} -\/ класс сервера. Принимает несколько клиентов одновременно за счёт мультиплексирования (epoll). Сокеты в работают в неблокирующем режиме. Рассылает входящие сообщения всем подключённым клиентам.  
+\mbox{\hyperlink{classchatServer}{chat\+Server}} — класс контекста сервера. Реализует протокол чата (приём ника, рассылка «ник\+: текст», уведомления о подключении/отключении), ведёт список клиентов и делегирует сетевой I/O выбранному движку (\mbox{\hyperlink{classINetEngine}{INet\+Engine}}).  
 
 
 
@@ -16,80 +16,93 @@ bool \mbox{\hyperlink{classchatServer_a1fa1e98b506cad0986e050c3478a5170}{start\+
 \begin{DoxyCompactList}\small\item\em start\+Server -\/ старт сервера \end{DoxyCompactList}\item 
 \mbox{\Hypertarget{classchatServer_a8f36d3b645b8254c3e395c78d2b53aa1}\label{classchatServer_a8f36d3b645b8254c3e395c78d2b53aa1}} 
 void \mbox{\hyperlink{classchatServer_a8f36d3b645b8254c3e395c78d2b53aa1}{run}} ()
-\begin{DoxyCompactList}\small\item\em run -\/ основной цикл ожидания клиентов для обработки \end{DoxyCompactList}\end{DoxyCompactItemize}
-\doxysubsection*{Private Member Functions}
-\begin{DoxyCompactItemize}
-\item 
-bool \mbox{\hyperlink{classchatServer_a793fed6d5986b30daa567856e6a86495}{processing\+Client}} (int epoll\+\_\+fd, int client\+\_\+fd, std\+::string \&line)
-\begin{DoxyCompactList}\small\item\em processing\+Client -\/ метод обработки клиента по дескриптору \end{DoxyCompactList}\item 
-bool \mbox{\hyperlink{classchatServer_a48251998287cac34cccbfaea93efc9ed}{sent\+To\+All}} (std\+::vector$<$ \mbox{\hyperlink{structClientInfo}{Client\+Info}} $>$ \&\mbox{\hyperlink{classchatServer_a4cf3f6295fd5bf71eca31be203ec9993}{clients}}, int epoll\+\_\+fd, int client\+\_\+fd, std\+::string \&message)
-\begin{DoxyCompactList}\small\item\em sent\+To\+All -\/ метод рассылки сообщения всем клиентам \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em run -\/ основной цикл ожидания клиентов для обработки \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classchatServer_a10ce88b38366e92443c26258563c8dbd}\label{classchatServer_a10ce88b38366e92443c26258563c8dbd}} 
+void \mbox{\hyperlink{classchatServer_a10ce88b38366e92443c26258563c8dbd}{stop\+Server}} ()
+\begin{DoxyCompactList}\small\item\em stop\+Server -\/ остановка сервера \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classchatServer_a629bf906f61d09c732e94d0523e0f448}{set\+Engine}} (std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classINetEngine}{INet\+Engine}} $>$ concrete\+\_\+engine)
+\begin{DoxyCompactList}\small\item\em set\+Engine установить реализацию сетевого движка \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classchatServer_aeb54286657cf595a1e8301764dc72c71}{handle\+New\+Connection}} (int fd)
+\begin{DoxyCompactList}\small\item\em handle\+New\+Connection -\/ обработчик нового подключения клиента (колбэк от движка). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classchatServer_ab6af741d30d6df265c37a46a6eb29db6}{handle\+On\+Line}} (int fd, const std\+::string \&message)
+\begin{DoxyCompactList}\small\item\em handle\+On\+Line -\/ обработчик, который движок вызывает, когда от клиента пришла готовая строка \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classchatServer_ae6b7e2290ea5d7f8380235e6f00c4b4b}{handle\+Disconnection}} (int fd)
+\begin{DoxyCompactList}\small\item\em handle\+Disconnection — колбэк\+: клиент отключился (движок сообщил о закрытии сокета). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Private Attributes}
 \begin{DoxyCompactItemize}
 \item 
 std\+::vector$<$ \mbox{\hyperlink{structClientInfo}{Client\+Info}} $>$ \mbox{\hyperlink{classchatServer_a4cf3f6295fd5bf71eca31be203ec9993}{clients}}
 \item 
-int \mbox{\hyperlink{classchatServer_aa6994603e942fefc524cfae72791e419}{server\+\_\+fd}} = -\/1
-\item 
-sockaddr\+\_\+in \mbox{\hyperlink{classchatServer_ae2644514e05250716377ffadd1bb4dd2}{server\+\_\+addr}}
-\end{DoxyCompactItemize}
-\doxysubsection*{Static Private Attributes}
-\begin{DoxyCompactItemize}
-\item 
-static constexpr int \mbox{\hyperlink{classchatServer_a6fe2dd78cff59cb6004077d632c9c7fa}{buffer\+\_\+size}} = 1024
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classINetEngine}{INet\+Engine}} $>$ \mbox{\hyperlink{classchatServer_ab0a1401f7b47077357390e855983e136}{engine\+\_\+}}
 \end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-The \mbox{\hyperlink{classchatServer}{chat\+Server}} -\/ класс сервера. Принимает несколько клиентов одновременно за счёт мультиплексирования (epoll). Сокеты в работают в неблокирующем режиме. Рассылает входящие сообщения всем подключённым клиентам. 
+\mbox{\hyperlink{classchatServer}{chat\+Server}} — класс контекста сервера. Реализует протокол чата (приём ника, рассылка «ник\+: текст», уведомления о подключении/отключении), ведёт список клиентов и делегирует сетевой I/O выбранному движку (\mbox{\hyperlink{classINetEngine}{INet\+Engine}}). 
 
 \doxysubsection{Member Function Documentation}
-\mbox{\Hypertarget{classchatServer_a793fed6d5986b30daa567856e6a86495}\label{classchatServer_a793fed6d5986b30daa567856e6a86495}} 
-\index{chatServer@{chatServer}!processingClient@{processingClient}}
-\index{processingClient@{processingClient}!chatServer@{chatServer}}
-\doxysubsubsection{\texorpdfstring{processingClient()}{processingClient()}}
-{\footnotesize\ttfamily bool chat\+Server\+::processing\+Client (\begin{DoxyParamCaption}\item[{int}]{epoll\+\_\+fd,  }\item[{int}]{client\+\_\+fd,  }\item[{std\+::string \&}]{line }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+\mbox{\Hypertarget{classchatServer_ae6b7e2290ea5d7f8380235e6f00c4b4b}\label{classchatServer_ae6b7e2290ea5d7f8380235e6f00c4b4b}} 
+\index{chatServer@{chatServer}!handleDisconnection@{handleDisconnection}}
+\index{handleDisconnection@{handleDisconnection}!chatServer@{chatServer}}
+\doxysubsubsection{\texorpdfstring{handleDisconnection()}{handleDisconnection()}}
+{\footnotesize\ttfamily void chat\+Server\+::handle\+Disconnection (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})}
 
 
 
-processing\+Client -\/ метод обработки клиента по дескриптору 
-
-
-\begin{DoxyParams}{Parameters}
-{\em client\+\_\+fd} & -\/ дескриптор клиента \\
-\hline
-{\em line} & -\/ накопленная строка \\
-\hline
-{\em epoll\+\_\+fd} & -\/ дескриптор объекта epoll \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
--\/ true, если клиент подключен, иначе false(recv вернул 0 или ошибку) 
-\end{DoxyReturn}
-\mbox{\Hypertarget{classchatServer_a48251998287cac34cccbfaea93efc9ed}\label{classchatServer_a48251998287cac34cccbfaea93efc9ed}} 
-\index{chatServer@{chatServer}!sentToAll@{sentToAll}}
-\index{sentToAll@{sentToAll}!chatServer@{chatServer}}
-\doxysubsubsection{\texorpdfstring{sentToAll()}{sentToAll()}}
-{\footnotesize\ttfamily bool chat\+Server\+::sent\+To\+All (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{structClientInfo}{Client\+Info}} $>$ \&}]{clients,  }\item[{int}]{epoll\+\_\+fd,  }\item[{int}]{client\+\_\+fd,  }\item[{std\+::string \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-sent\+To\+All -\/ метод рассылки сообщения всем клиентам 
+handle\+Disconnection — колбэк\+: клиент отключился (движок сообщил о закрытии сокета). 
 
 
 \begin{DoxyParams}{Parameters}
-{\em clients} & -\/ список клиентов \\
-\hline
-{\em epoll\+\_\+fd} & -\/ дескриптор объекта epoll \\
-\hline
-{\em client\+\_\+fd} & -\/ дескриптор клиента \\
-\hline
-{\em message} & -\/ строка сообщения \\
+{\em fd} & Дескриптор сокета отключившегося клиента. \\
 \hline
 \end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-true при успешной отправке, иначе false 
-\end{DoxyReturn}
+\mbox{\Hypertarget{classchatServer_aeb54286657cf595a1e8301764dc72c71}\label{classchatServer_aeb54286657cf595a1e8301764dc72c71}} 
+\index{chatServer@{chatServer}!handleNewConnection@{handleNewConnection}}
+\index{handleNewConnection@{handleNewConnection}!chatServer@{chatServer}}
+\doxysubsubsection{\texorpdfstring{handleNewConnection()}{handleNewConnection()}}
+{\footnotesize\ttfamily void chat\+Server\+::handle\+New\+Connection (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})}
+
+
+
+handle\+New\+Connection -\/ обработчик нового подключения клиента (колбэк от движка). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & -\/ дескриптор сокета нового клиента.\\
+\hline
+\end{DoxyParams}
+движок вызывает его при accept(); производит добавление клиента в список и логирование. \mbox{\Hypertarget{classchatServer_ab6af741d30d6df265c37a46a6eb29db6}\label{classchatServer_ab6af741d30d6df265c37a46a6eb29db6}} 
+\index{chatServer@{chatServer}!handleOnLine@{handleOnLine}}
+\index{handleOnLine@{handleOnLine}!chatServer@{chatServer}}
+\doxysubsubsection{\texorpdfstring{handleOnLine()}{handleOnLine()}}
+{\footnotesize\ttfamily void chat\+Server\+::handle\+On\+Line (\begin{DoxyParamCaption}\item[{int}]{fd,  }\item[{const std\+::string \&}]{message }\end{DoxyParamCaption})}
+
+
+
+handle\+On\+Line -\/ обработчик, который движок вызывает, когда от клиента пришла готовая строка 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & -\/ дескрпитор клиента \\
+\hline
+{\em line} & -\/ строка с данными \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classchatServer_a629bf906f61d09c732e94d0523e0f448}\label{classchatServer_a629bf906f61d09c732e94d0523e0f448}} 
+\index{chatServer@{chatServer}!setEngine@{setEngine}}
+\index{setEngine@{setEngine}!chatServer@{chatServer}}
+\doxysubsubsection{\texorpdfstring{setEngine()}{setEngine()}}
+{\footnotesize\ttfamily void chat\+Server\+::set\+Engine (\begin{DoxyParamCaption}\item[{std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classINetEngine}{INet\+Engine}} $>$}]{concrete\+\_\+engine }\end{DoxyParamCaption})}
+
+
+
+set\+Engine установить реализацию сетевого движка 
+
+
+\begin{DoxyParams}{Parameters}
+{\em engine} & -\/ указатель на движок; владение передается данному классу контекста \\
+\hline
+\end{DoxyParams}
 \mbox{\Hypertarget{classchatServer_a1fa1e98b506cad0986e050c3478a5170}\label{classchatServer_a1fa1e98b506cad0986e050c3478a5170}} 
 \index{chatServer@{chatServer}!startServer@{startServer}}
 \index{startServer@{startServer}!chatServer@{chatServer}}
@@ -111,17 +124,6 @@ true, если сервер запущен, иначе false
 
 
 \doxysubsection{Member Data Documentation}
-\mbox{\Hypertarget{classchatServer_a6fe2dd78cff59cb6004077d632c9c7fa}\label{classchatServer_a6fe2dd78cff59cb6004077d632c9c7fa}} 
-\index{chatServer@{chatServer}!buffer\_size@{buffer\_size}}
-\index{buffer\_size@{buffer\_size}!chatServer@{chatServer}}
-\doxysubsubsection{\texorpdfstring{buffer\_size}{buffer\_size}}
-{\footnotesize\ttfamily constexpr int chat\+Server\+::buffer\+\_\+size = 1024\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}, {\ttfamily [private]}}
-
-
-\begin{DoxyParams}{Parameters}
-{\em buffer\+\_\+size} & -\/ размер буфера для чтения данных, вычисляемый на этапе компиляции \\
-\hline
-\end{DoxyParams}
 \mbox{\Hypertarget{classchatServer_a4cf3f6295fd5bf71eca31be203ec9993}\label{classchatServer_a4cf3f6295fd5bf71eca31be203ec9993}} 
 \index{chatServer@{chatServer}!clients@{clients}}
 \index{clients@{clients}!chatServer@{chatServer}}
@@ -133,31 +135,20 @@ true, если сервер запущен, иначе false
 {\em clients} & -\/ список клиентов \\
 \hline
 \end{DoxyParams}
-\mbox{\Hypertarget{classchatServer_ae2644514e05250716377ffadd1bb4dd2}\label{classchatServer_ae2644514e05250716377ffadd1bb4dd2}} 
-\index{chatServer@{chatServer}!server\_addr@{server\_addr}}
-\index{server\_addr@{server\_addr}!chatServer@{chatServer}}
-\doxysubsubsection{\texorpdfstring{server\_addr}{server\_addr}}
-{\footnotesize\ttfamily sockaddr\+\_\+in chat\+Server\+::server\+\_\+addr\hspace{0.3cm}{\ttfamily [private]}}
+\mbox{\Hypertarget{classchatServer_ab0a1401f7b47077357390e855983e136}\label{classchatServer_ab0a1401f7b47077357390e855983e136}} 
+\index{chatServer@{chatServer}!engine\_@{engine\_}}
+\index{engine\_@{engine\_}!chatServer@{chatServer}}
+\doxysubsubsection{\texorpdfstring{engine\_}{engine\_}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classINetEngine}{INet\+Engine}}$>$ chat\+Server\+::engine\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
 
 
 \begin{DoxyParams}{Parameters}
-{\em server\+\_\+addr} & переменная для хранения структуры адреса(IP + port) сокета \\
-\hline
-\end{DoxyParams}
-\mbox{\Hypertarget{classchatServer_aa6994603e942fefc524cfae72791e419}\label{classchatServer_aa6994603e942fefc524cfae72791e419}} 
-\index{chatServer@{chatServer}!server\_fd@{server\_fd}}
-\index{server\_fd@{server\_fd}!chatServer@{chatServer}}
-\doxysubsubsection{\texorpdfstring{server\_fd}{server\_fd}}
-{\footnotesize\ttfamily int chat\+Server\+::server\+\_\+fd = -\/1\hspace{0.3cm}{\ttfamily [private]}}
-
-
-\begin{DoxyParams}{Parameters}
-{\em server\+\_\+fd} & -\/ переменная для хранения дескриптора сервера изначально инициализируются отрицательным значением \\
+{\em engine\+\_\+} & -\/ умный указатель на конкретный движок (конкретная реализация \mbox{\hyperlink{classINetEngine}{INet\+Engine}}) \\
 \hline
 \end{DoxyParams}
 
 
 The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
 \item 
-chat\+Server.\+hpp\item 
+\mbox{\hyperlink{chatServer_8hpp}{chat\+Server.\+hpp}}\item 
 chat\+Server.\+cpp\end{DoxyCompactItemize}

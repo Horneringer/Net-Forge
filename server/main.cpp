@@ -1,3 +1,4 @@
+#include "EpollNetEngine.hpp"
 #include "ServerLogger.hpp"
 #include "chatServer.hpp"
 
@@ -5,11 +6,14 @@
 
 using namespace std;
 
+namespace
+{
+ServerLogger& logger = ServerLogger::getInstance();
+
+} // namespace
+
 int main(int argc, char* argv[])
 {
-	//получение ссылки на единственный объект логгера
-	ServerLogger& logger = ServerLogger::getInstance();
-
 	/*! @note - форматы запуска сервера
 	 * ./server              порт по умолчанию 5000
 	 * ./server --port 6000  явно заданный порт
@@ -19,6 +23,8 @@ int main(int argc, char* argv[])
 	//значение порта сервера по-умолчанию
 	uint16_t port = 5000;
 
+	std::string backend = "epoll";
+
 	//рабор аргументов командной строки
 	for (int i = 1; i < argc; ++i)
 	{
@@ -27,7 +33,7 @@ int main(int argc, char* argv[])
 		//если встретили --port или -p
 		if (arg == "--port" || arg == "-p")
 		{
-			//если данный аргументявляется последним, то значение порта не
+			//если данный аргумент является последним, то значение порта не
 			//указано
 			if (i + 1 >= argc)
 			{
@@ -64,21 +70,80 @@ int main(int argc, char* argv[])
 			//кастуем long в uint16_t
 			port = static_cast<uint16_t>(value);
 		}
+		//если встретили --backend или -b
+		else if (arg == "--backend" || arg == "-b")
+		{
+			if (i + 1 >= argc)
+			{
+				std::cout << "Флаг " << arg
+						  << " требует значение серверного движка" << std::endl;
+				return 1;
+			}
+
+			//сохраняем следующий аргумент
+			std::string next = argv[++i];
+
+			//если он пуст или начинается с '-'
+			if (next.empty() || next[0] == '-')
+			{
+				std::cout << "Флаг " << arg
+						  << " требует значение серверного движка" << std::endl;
+				return 1;
+			}
+			//переходим к следующему аргументу и сохраняем
+			backend = next;
+		}
 		//если запись некорректна
 		else
 		{
 			std::cerr << "Неизвестный аргумент: " << arg << "\n";
 			std::cerr << "Использование: " << argv[0]
+					  << "[--backend|-b <движок>]"
 					  << " [--port|-p <порт>]\n";
 			return 1;
 		}
 	}
-	logger.log("Старт сервера...\n");
+
 	chatServer chatServer;
+
+	logger.logErrno("Старт сервера...");
+
+	//объвление колбэков
+	//лямбда «привязана» к объекту chatServer по ссылке
+	//при вызове колбэка движок передаёт нужные аргументы в каждую
+	auto onNewConnection = [&chatServer](int fd) {
+		chatServer.handleNewConnection(fd);
+	};
+
+	auto onLine = [&chatServer](int fd, const std::string& line) {
+		chatServer.handleOnLine(fd, line);
+	};
+
+	auto onDisconnect = [&chatServer](int fd) {
+		chatServer.handleDisconnection(fd);
+	};
+	//установка конкретной реализации серверного движка
+	//конструирование умного указателя на объект и установка колбэков на события
+
+	//устанавливаем движок для сервера в зависимости от аргумента
+	if (backend == "epoll")
+	{
+		chatServer.setEngine(std::make_unique<EpollNetEngine>(onNewConnection,
+															  onLine,
+															  onDisconnect));
+	}
+	else
+	{
+		std::cerr << "Неизвестный аргумент: ";
+		std::cerr << "Использование: " << argv[0] << "[--backend|-b <движок>]"
+				  << " [--port|-p <порт>]\n";
+		return 1;
+	}
 
 	//при ошибке старта - выход
 	if (!chatServer.startServer(port))
 		return 1;
+
 	chatServer.run();
 	return 0;
 }

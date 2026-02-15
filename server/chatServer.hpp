@@ -1,33 +1,19 @@
 #pragma once
 
 /*!
- * @file chatserver.hpp
- * @brief Реализация сервера чата (POSIX-сокеты).
+ * @file chatServer.hpp
+ * @brief Контекстный класс для переключения серверного движка
  *
  * @section includes Подключаемые заголовки
- * - <netinet/in.h> — для работы со структурой адреса сокета
+ * - <algorithm> - набор алгоритмов для работы с контейнерами
+ * - <memory> - для управления динамической памятью
  * - <stdint.h>    — целочисленные типы фиксированной ширины (std::uint16_t и
  * т.д.)
- * - <unistd.h>    — для использования системных вызовов (close и др.)
- * - <cerrno>      — для использования errno
- * - <cstring>     — для текста ошибки (std::strerror)
- * - <fcntl.h>     - для управления открытым дескриптором
- * - <sys/epoll.h> - для работы с epoll
- * - <cerrno> - средства для обработки сигналов, передаваемых ОС(SIGINT,
- * SIGSEGV, SIGABRT и т.д.)
  */
-
 #include <algorithm>
-#include <cerrno>
-#include <csignal>
-#include <cstring>
-#include <fcntl.h>
 #include <iostream>
-#include <netinet/in.h>
+#include <memory>
 #include <stdint.h>
-#include <sys/epoll.h>
-#include <unistd.h>
-#include <vector>
 
 /*!
  * @brief ClientInfo - структура клиента
@@ -42,28 +28,16 @@ struct ClientInfo
 	std::string nickname;
 };
 
-/*!
- * @brief setNonBlock - функция перевода сокета в неблокирующий режим
- * @param server_fd - дескриптор сокета
- * @return дескриптор в неблокирующем режиме
- */
-static int setNonBlock(int fd);
+class INetEngine;
 
 /*!
- * @brief The chatServer - класс сервера. Принимает несколько клиентов
- * одновременно за счёт мультиплексирования (epoll). Сокеты в работают в
- * неблокирующем режиме. Рассылает входящие сообщения всем подключённым
- * клиентам.
+ @brief chatServer — класс контекста сервера. Реализует протокол чата (приём
+ ника, рассылка «ник: текст», уведомления о подключении/отключении), ведёт
+ список клиентов и делегирует сетевой I/O выбранному движку (INetEngine).
  */
 class chatServer
 
 {
-	/*!
-	 * @param buffer_size - размер буфера для чтения данных, вычисляемый на
-	 * этапе компиляции
-	 */
-	static constexpr int buffer_size = 1024;
-
 public:
 
 	chatServer();
@@ -81,39 +55,49 @@ public:
 	 */
 	void run();
 
+	/*!
+	 * @brief stopServer - остановка сервера
+	 */
+	void stopServer();
+
+	/*!
+	 * @brief setEngine установить реализацию сетевого движка
+	 * @param engine - указатель на движок; владение передается данному
+	 * классу контекста
+	 */
+	void setEngine(std::unique_ptr<INetEngine> concrete_engine);
+
+	/*!
+	 * @brief handleNewConnection - обработчик нового подключения клиента
+	 * (колбэк от движка).
+	 * @param fd - дескриптор сокета нового клиента.
+	 *
+	 * движок вызывает его при accept(); производит добавление клиента в список
+	 * и логирование.
+	 */
+	void handleNewConnection(int fd);
+
+	/*!
+	 * @brief handleOnLine - обработчик, который движок вызывает, когда от
+	 * клиента пришла готовая строка
+	 * @param fd - дескрпитор клиента
+	 * @param line - строка с данными
+	 */
+	void handleOnLine(int fd, const std::string& message);
+
+	/*!
+	 * @brief handleDisconnection — колбэк: клиент отключился (движок сообщил о
+	 * закрытии сокета).
+	 * @param fd Дескриптор сокета отключившегося клиента.
+	 */
+	void handleDisconnection(int fd);
+
 private:
-
-	/*!
-	 * @brief processingClient - метод обработки клиента по дескриптору
-	 * @param client_fd - дескриптор клиента
-	 * @param line - накопленная строка
-	 * @param epoll_fd - дескриптор объекта epoll
-	 * @return true, если клиент подключен, иначе false(recv вернул 0 или
-	 * ошибку)
-	 */
-	bool processingClient(int epoll_fd, int client_fd, std::string& line);
-
-	/*!
-	 * @brief sentToAll - метод рассылки сообщения всем клиентам
-	 * @param clients - список клиентов
-	 * @param epoll_fd - дескриптор объекта epoll
-	 * @param client_fd - дескриптор клиента
-	 * @param message - строка сообщения
-	 * @return true при успешной отправке, иначе false
-	 */
-	bool sentToAll(std::vector<ClientInfo>& clients,
-				   int						epoll_fd,
-				   int						client_fd,
-				   std::string&				message);
 
 	/*! @param clients - список клиентов*/
 	std::vector<ClientInfo> clients;
 
-	/*! @param server_fd - переменная для хранения дескриптора сервера
-	 * изначально инициализируются отрицательным значением*/
-	int server_fd = -1;
-
-	/*! @param server_addr переменная для хранения структуры адреса(IP + port)
-	 * сокета*/
-	sockaddr_in server_addr;
+	/*! @param engine_ - умный указатель на конкретный движок (конкретная
+	 * реализация INetEngine)*/
+	std::unique_ptr<INetEngine> engine_;
 };

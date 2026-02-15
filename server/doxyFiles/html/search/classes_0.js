@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['chatserver_16',['chatServer',['../classchatServer.html',1,'']]],
-  ['clientinfo_17',['ClientInfo',['../structClientInfo.html',1,'']]]
+  ['chatserver_36',['chatServer',['../classchatServer.html',1,'']]],
+  ['clientinfo_37',['ClientInfo',['../structClientInfo.html',1,'']]]
 ];

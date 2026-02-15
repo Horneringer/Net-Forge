@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['log_6',['log',['../classServerLogger.html#a4b5bc20c5485046fd814562a56be55e5',1,'ServerLogger']]],
-  ['log_5ffile_7',['log_file',['../classServerLogger.html#a1c71fa2085b5922df147ced18110de21',1,'ServerLogger']]]
+  ['getinstance_12',['getInstance',['../classServerLogger.html#ab64b103c99b2c1ab3bbc277ecaf4f0b3',1,'ServerLogger']]],
+  ['getserverfd_13',['getServerFd',['../classEpollNetEngine.html#a8a6580cf416c3d4942ec2bd2a9151358',1,'EpollNetEngine::getServerFd()'],['../classINetEngine.html#ad6fe761d88aa548dfadfee2a92ed581d',1,'INetEngine::getServerFd()']]]
 ];

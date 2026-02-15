@@ -1,0 +1,4 @@
+<map id="INetEngine" name="INetEngine">
+<area shape="rect" id="node1" title="INetEngine &#45; абстрактный класс, представляющий общий интерфейс работы сервера" alt="" coords="19,5,113,32"/>
+<area shape="rect" id="node2" href="$classEpollNetEngine.html" title="EpollNetEngine — класс, представляющий конкретную реализацию сетевого движка на базе epoll (Linux)." alt="" coords="5,80,127,107"/>
+</map>

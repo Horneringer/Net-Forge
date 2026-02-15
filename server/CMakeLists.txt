@@ -2,10 +2,17 @@ cmake_minimum_required(VERSION 3.5)
 
 project(server LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(server main.cpp chatServer.hpp chatServer.cpp ServerLogger.hpp ServerLogger.cpp)
+add_executable(server main.cpp
+					  chatServer.hpp
+					  chatServer.cpp
+					  ServerLogger.hpp
+					  ServerLogger.cpp
+					  INetEngine.hpp
+					  EpollNetEngine.hpp
+					  EpollNetEngine.cpp)
 
 find_package(Doxygen QUIET)
 if(DOXYGEN_FOUND)

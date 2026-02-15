@@ -1,16 +1,9 @@
 \hypertarget{chatServer_8hpp}{}\doxysection{chat\+Server.\+hpp File Reference}
 \label{chatServer_8hpp}\index{chatServer.hpp@{chatServer.hpp}}
 {\ttfamily \#include $<$algorithm$>$}\newline
-{\ttfamily \#include $<$cerrno$>$}\newline
-{\ttfamily \#include $<$csignal$>$}\newline
-{\ttfamily \#include $<$cstring$>$}\newline
-{\ttfamily \#include $<$fcntl.\+h$>$}\newline
 {\ttfamily \#include $<$iostream$>$}\newline
-{\ttfamily \#include $<$netinet/in.\+h$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
 {\ttfamily \#include $<$stdint.\+h$>$}\newline
-{\ttfamily \#include $<$sys/epoll.\+h$>$}\newline
-{\ttfamily \#include $<$unistd.\+h$>$}\newline
-{\ttfamily \#include $<$vector$>$}\newline
 Include dependency graph for chat\+Server.\+hpp\+:
 \nopagebreak
 \begin{figure}[H]
@@ -19,49 +12,20 @@ Include dependency graph for chat\+Server.\+hpp\+:
 \includegraphics[width=350pt]{chatServer_8hpp__incl}
 \end{center}
 \end{figure}
-This graph shows which files directly or indirectly include this file\+:
-\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=249pt]{chatServer_8hpp__dep__incl}
-\end{center}
-\end{figure}
 \doxysubsection*{Classes}
 \begin{DoxyCompactItemize}
 \item 
 struct \mbox{\hyperlink{structClientInfo}{Client\+Info}}
 \begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{structClientInfo}{Client\+Info}} -\/ структура клиента \end{DoxyCompactList}\item 
 class \mbox{\hyperlink{classchatServer}{chat\+Server}}
-\begin{DoxyCompactList}\small\item\em The \mbox{\hyperlink{classchatServer}{chat\+Server}} -\/ класс сервера. Принимает несколько клиентов одновременно за счёт мультиплексирования (epoll). Сокеты в работают в неблокирующем режиме. Рассылает входящие сообщения всем подключённым клиентам. \end{DoxyCompactList}\end{DoxyCompactItemize}
-\doxysubsection*{Functions}
-\begin{DoxyCompactItemize}
-\item 
-static int \mbox{\hyperlink{chatServer_8hpp_aa474987b1024793a7f41714881f92583}{set\+Non\+Block}} (int fd)
-\begin{DoxyCompactList}\small\item\em set\+Non\+Block -\/ функция перевода сокета в неблокирующий режим \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classchatServer}{chat\+Server}} — класс контекста сервера. Реализует протокол чата (приём ника, рассылка «ник\+: текст», уведомления о подключении/отключении), ведёт список клиентов и делегирует сетевой I/O выбранному движку (\mbox{\hyperlink{classINetEngine}{INet\+Engine}}). \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
-\doxysubsection{Function Documentation}
-\mbox{\Hypertarget{chatServer_8hpp_aa474987b1024793a7f41714881f92583}\label{chatServer_8hpp_aa474987b1024793a7f41714881f92583}} 
-\index{chatServer.hpp@{chatServer.hpp}!setNonBlock@{setNonBlock}}
-\index{setNonBlock@{setNonBlock}!chatServer.hpp@{chatServer.hpp}}
-\doxysubsubsection{\texorpdfstring{setNonBlock()}{setNonBlock()}}
-{\footnotesize\ttfamily static int set\+Non\+Block (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
-
-
-
-set\+Non\+Block -\/ функция перевода сокета в неблокирующий режим 
-
-
-\begin{DoxyParams}{Parameters}
-{\em server\+\_\+fd} & -\/ дескриптор сокета \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-дескриптор в неблокирующем режиме 
-\end{DoxyReturn}
+\doxysubsection{Detailed Description}
+\hypertarget{ServerLogger_8hpp_includes}{}\doxysubsection{Подключаемые заголовки}\label{ServerLogger_8hpp_includes}
 
 \begin{DoxyItemize}
-\item fd -\/ дескриптор
-\item F\+\_\+\+GETFL -\/ опция получения флагов
+\item $<$algorithm$>$ -\/ набор алгоритмов для работы с контейнерами
+\item $<$memory$>$ -\/ для управления динамической памятью
+\item $<$stdint.\+h$>$ — целочисленные типы фиксированной ширины (std\+::uint16\+\_\+t и т.\+д.) 
 \end{DoxyItemize}

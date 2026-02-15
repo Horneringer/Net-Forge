@@ -1,0 +1,321 @@
+\hypertarget{classEpollNetEngine}{}\doxysection{Epoll\+Net\+Engine Class Reference}
+\label{classEpollNetEngine}\index{EpollNetEngine@{EpollNetEngine}}
+
+
+\mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} — класс, представляющий конкретную реализацию сетевого движка на базе epoll (Linux).  
+
+
+
+
+{\ttfamily \#include $<$Epoll\+Net\+Engine.\+hpp$>$}
+
+
+
+Inheritance diagram for Epoll\+Net\+Engine\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=171pt]{classEpollNetEngine__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Epoll\+Net\+Engine\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=171pt]{classEpollNetEngine__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classEpollNetEngine_a7ee6c00aeec59aec27d17447d994f7ce}{on\+New\+Connetion}} = std\+::function$<$ void(int fd)$>$
+\item 
+using \mbox{\hyperlink{classEpollNetEngine_a9d210bd4e590e54701bf6fbf051d5e65}{on\+Line}} = std\+::function$<$ void(int fd, const std\+::string \&line)$>$
+\item 
+using \mbox{\hyperlink{classEpollNetEngine_a88ad479891bffec6b6f5303e76a04a8a}{on\+Disconnect}} = std\+::function$<$ void(int fd)$>$
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEpollNetEngine_af93bb08cba1fb5fae4f6f68c06104e37}{Epoll\+Net\+Engine}} (\mbox{\hyperlink{classEpollNetEngine_a7ee6c00aeec59aec27d17447d994f7ce}{on\+New\+Connetion}} on\+\_\+new\+\_\+connection, \mbox{\hyperlink{classEpollNetEngine_a9d210bd4e590e54701bf6fbf051d5e65}{on\+Line}} on\+\_\+line, \mbox{\hyperlink{classEpollNetEngine_a88ad479891bffec6b6f5303e76a04a8a}{on\+Disconnect}} on\+\_\+disconnect)
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} -\/ конструктор, принимающий три псевдонима-\/типа в параметрах, по ним создаются три колбэка, которые движок потом вызывает \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classEpollNetEngine_afa72b2857955b85924db0fd9b6f92de9}\label{classEpollNetEngine_afa72b2857955b85924db0fd9b6f92de9}} 
+virtual \mbox{\hyperlink{classEpollNetEngine_afa72b2857955b85924db0fd9b6f92de9}{$\sim$\+Epoll\+Net\+Engine}} ()
+\begin{DoxyCompactList}\small\item\em $\sim$\+Epoll\+Net\+Engine -\/ виртуальный деструктор; объект может быть удалён через указатель на базовый класс \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classEpollNetEngine_af9c882936c8337d862a5c4b41fd4b6d3}{Epoll\+Net\+Engine}} (const \mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} \&)=delete
+\item 
+\mbox{\Hypertarget{classEpollNetEngine_aeeb83e7738be5363afcf8380068ee43d}\label{classEpollNetEngine_aeeb83e7738be5363afcf8380068ee43d}} 
+\mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} \& {\bfseries operator=} (\mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} \&)=delete
+\item 
+\mbox{\Hypertarget{classEpollNetEngine_ad4ae32027868a965041e9731fd93abe5}\label{classEpollNetEngine_ad4ae32027868a965041e9731fd93abe5}} 
+void \mbox{\hyperlink{classEpollNetEngine_ad4ae32027868a965041e9731fd93abe5}{start\+Server}} (uint16\+\_\+t port) override
+\begin{DoxyCompactList}\small\item\em start\+Server -\/ переопределенный метод старта сервера для epoll \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classEpollNetEngine_a3bba7bd4d6a702ed553b9d5f36b8ed6f}\label{classEpollNetEngine_a3bba7bd4d6a702ed553b9d5f36b8ed6f}} 
+void \mbox{\hyperlink{classEpollNetEngine_a3bba7bd4d6a702ed553b9d5f36b8ed6f}{run}} () override
+\begin{DoxyCompactList}\small\item\em run -\/ переопределенный метод старта сервера для работы сервера с клиентами на epoll \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classEpollNetEngine_abf0b8296ff1d16aff691861ae22aca86}\label{classEpollNetEngine_abf0b8296ff1d16aff691861ae22aca86}} 
+void \mbox{\hyperlink{classEpollNetEngine_abf0b8296ff1d16aff691861ae22aca86}{stop\+Server}} () override
+\begin{DoxyCompactList}\small\item\em stop\+Server -\/ переопределенный метод остановки сервера на epoll \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classEpollNetEngine_aa1ea79e68dea1e15c9116fb5d98ad7e5}{send\+To\+Client}} (int fd, const std\+::string \&data) override
+\begin{DoxyCompactList}\small\item\em send\+To\+Client -\/ отправить клиенту данные \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classEpollNetEngine_a8a6580cf416c3d4942ec2bd2a9151358}{get\+Server\+Fd}} () const override
+\begin{DoxyCompactList}\small\item\em get\+Server\+Fd -\/ получить дескриптор сервера \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classEpollNetEngine_ab58982c3b872cc94409f5b0d6ec2acc5}{set\+Non\+Blocking}} (int fd)
+\begin{DoxyCompactList}\small\item\em set\+Non\+Blocking -\/ установить сокет в неблокирующий режим \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEpollNetEngine_ac352819e62a0eb55d6869b1b02b8ce08}{add\+To\+Epoll}} (int fd)
+\begin{DoxyCompactList}\small\item\em add\+To\+Epoll -\/ добавить дескриптор в цикл событий epoll \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEpollNetEngine_ae75286f4824afcfa6f6ba7cfa8007aad}{close\+Client}} (int fd) override
+\begin{DoxyCompactList}\small\item\em close\+Client -\/ закрытие соединения с клиентом \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEpollNetEngine_a7ee6c00aeec59aec27d17447d994f7ce}{on\+New\+Connetion}} \mbox{\hyperlink{classEpollNetEngine_a4ae7c5f17730aa71034fd938d8ac8a8e}{on\+\_\+new\+\_\+connection\+\_\+}}
+\item 
+\mbox{\Hypertarget{classEpollNetEngine_a33c3da86acc12e5dae1924f29a412d5b}\label{classEpollNetEngine_a33c3da86acc12e5dae1924f29a412d5b}} 
+\mbox{\hyperlink{classEpollNetEngine_a9d210bd4e590e54701bf6fbf051d5e65}{on\+Line}} {\bfseries on\+\_\+line\+\_\+}
+\item 
+\mbox{\Hypertarget{classEpollNetEngine_ad8985939335fe2c26d2b185315c651eb}\label{classEpollNetEngine_ad8985939335fe2c26d2b185315c651eb}} 
+\mbox{\hyperlink{classEpollNetEngine_a88ad479891bffec6b6f5303e76a04a8a}{on\+Disconnect}} {\bfseries on\+\_\+disconnect\+\_\+}
+\item 
+std\+::vector$<$ epoll\+\_\+event $>$ \mbox{\hyperlink{classEpollNetEngine_a31d92dcd314dc0adee7eae28795d27d1}{events\+\_\+}}
+\item 
+int \mbox{\hyperlink{classEpollNetEngine_a8d3335de1940b1e714e05b8ef8f63f2e}{server\+\_\+fd}}
+\item 
+\mbox{\Hypertarget{classEpollNetEngine_a82ab0aa6dacde17b0c33efc8e43735e3}\label{classEpollNetEngine_a82ab0aa6dacde17b0c33efc8e43735e3}} 
+int {\bfseries epoll\+\_\+fd\+\_\+} = -\/1
+\item 
+std\+::map$<$ int, std\+::string $>$ \mbox{\hyperlink{classEpollNetEngine_a8ccef0fd20d60ac5101cad0581623ca1}{client\+\_\+buffers\+\_\+}}
+\item 
+bool \mbox{\hyperlink{classEpollNetEngine_a04d3ee6432affe52e3c110e43dacbb1f}{stop\+\_\+requested\+\_\+}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} — класс, представляющий конкретную реализацию сетевого движка на базе epoll (Linux). 
+
+\doxysubsection{Member Typedef Documentation}
+\mbox{\Hypertarget{classEpollNetEngine_a88ad479891bffec6b6f5303e76a04a8a}\label{classEpollNetEngine_a88ad479891bffec6b6f5303e76a04a8a}} 
+\index{EpollNetEngine@{EpollNetEngine}!onDisconnect@{onDisconnect}}
+\index{onDisconnect@{onDisconnect}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{onDisconnect}{onDisconnect}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{classEpollNetEngine_a88ad479891bffec6b6f5303e76a04a8a}{Epoll\+Net\+Engine\+::on\+Disconnect}} =  std\+::function$<$void(int fd)$>$}
+
+on\+New\+Connecion -\/ псевдоним для колбэка отключения нового клиента; тип
+\begin{DoxyItemize}
+\item функция с аргументом дескриптора и без возвращаемого значения 
+\end{DoxyItemize}\mbox{\Hypertarget{classEpollNetEngine_a9d210bd4e590e54701bf6fbf051d5e65}\label{classEpollNetEngine_a9d210bd4e590e54701bf6fbf051d5e65}} 
+\index{EpollNetEngine@{EpollNetEngine}!onLine@{onLine}}
+\index{onLine@{onLine}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{onLine}{onLine}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{classEpollNetEngine_a9d210bd4e590e54701bf6fbf051d5e65}{Epoll\+Net\+Engine\+::on\+Line}} =  std\+::function$<$void(int fd, const std\+::string\& line)$>$}
+
+on\+Line -\/ псевдоним для колбэка приёма данных клиента; тип
+\begin{DoxyItemize}
+\item функция с аргументом дескриптора и строки сообщения, без возвращаемого значения 
+\end{DoxyItemize}\mbox{\Hypertarget{classEpollNetEngine_a7ee6c00aeec59aec27d17447d994f7ce}\label{classEpollNetEngine_a7ee6c00aeec59aec27d17447d994f7ce}} 
+\index{EpollNetEngine@{EpollNetEngine}!onNewConnetion@{onNewConnetion}}
+\index{onNewConnetion@{onNewConnetion}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{onNewConnetion}{onNewConnetion}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{classEpollNetEngine_a7ee6c00aeec59aec27d17447d994f7ce}{Epoll\+Net\+Engine\+::on\+New\+Connetion}} =  std\+::function$<$void(int fd)$>$}
+
+on\+New\+Connecion -\/ псевдоним для колбэка подключения нового клиента; тип
+\begin{DoxyItemize}
+\item функция с аргументом дескриптора и без возвращаемого значения 
+\end{DoxyItemize}
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classEpollNetEngine_af93bb08cba1fb5fae4f6f68c06104e37}\label{classEpollNetEngine_af93bb08cba1fb5fae4f6f68c06104e37}} 
+\index{EpollNetEngine@{EpollNetEngine}!EpollNetEngine@{EpollNetEngine}}
+\index{EpollNetEngine@{EpollNetEngine}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{EpollNetEngine()}{EpollNetEngine()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Epoll\+Net\+Engine\+::\+Epoll\+Net\+Engine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classEpollNetEngine_a7ee6c00aeec59aec27d17447d994f7ce}{on\+New\+Connetion}}}]{on\+\_\+new\+\_\+connection,  }\item[{\mbox{\hyperlink{classEpollNetEngine_a9d210bd4e590e54701bf6fbf051d5e65}{on\+Line}}}]{on\+\_\+line,  }\item[{\mbox{\hyperlink{classEpollNetEngine_a88ad479891bffec6b6f5303e76a04a8a}{on\+Disconnect}}}]{on\+\_\+disconnect }\end{DoxyParamCaption})}
+
+
+
+\mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} -\/ конструктор, принимающий три псевдонима-\/типа в параметрах, по ним создаются три колбэка, которые движок потом вызывает 
+
+
+\begin{DoxyParams}{Parameters}
+{\em on\+\_\+new\+\_\+connection} & -\/ колбэк подключения \\
+\hline
+{\em on\+\_\+line} & -\/ колбэк приёма данных \\
+\hline
+{\em on\+\_\+disconnect} & -\/ колбэк отключения \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classEpollNetEngine_af9c882936c8337d862a5c4b41fd4b6d3}\label{classEpollNetEngine_af9c882936c8337d862a5c4b41fd4b6d3}} 
+\index{EpollNetEngine@{EpollNetEngine}!EpollNetEngine@{EpollNetEngine}}
+\index{EpollNetEngine@{EpollNetEngine}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{EpollNetEngine()}{EpollNetEngine()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Epoll\+Net\+Engine\+::\+Epoll\+Net\+Engine (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classEpollNetEngine}{Epoll\+Net\+Engine}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\begin{DoxyNote}{Note}
+запрет конструктора копирования и оператора призваивания для дальгейшей работы с сокетами и дескрипторами 
+\end{DoxyNote}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classEpollNetEngine_ac352819e62a0eb55d6869b1b02b8ce08}\label{classEpollNetEngine_ac352819e62a0eb55d6869b1b02b8ce08}} 
+\index{EpollNetEngine@{EpollNetEngine}!addToEpoll@{addToEpoll}}
+\index{addToEpoll@{addToEpoll}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{addToEpoll()}{addToEpoll()}}
+{\footnotesize\ttfamily void Epoll\+Net\+Engine\+::add\+To\+Epoll (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+add\+To\+Epoll -\/ добавить дескриптор в цикл событий epoll 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & -\/ дескриптор \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classEpollNetEngine_ae75286f4824afcfa6f6ba7cfa8007aad}\label{classEpollNetEngine_ae75286f4824afcfa6f6ba7cfa8007aad}} 
+\index{EpollNetEngine@{EpollNetEngine}!closeClient@{closeClient}}
+\index{closeClient@{closeClient}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{closeClient()}{closeClient()}}
+{\footnotesize\ttfamily void Epoll\+Net\+Engine\+::close\+Client (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [private]}, {\ttfamily [virtual]}}
+
+
+
+close\+Client -\/ закрытие соединения с клиентом 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & -\/ дескриптор клиента \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classINetEngine_a13082dd7e45e1d68697a956dfc9eda44}{INet\+Engine}}.
+
+\mbox{\Hypertarget{classEpollNetEngine_a8a6580cf416c3d4942ec2bd2a9151358}\label{classEpollNetEngine_a8a6580cf416c3d4942ec2bd2a9151358}} 
+\index{EpollNetEngine@{EpollNetEngine}!getServerFd@{getServerFd}}
+\index{getServerFd@{getServerFd}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{getServerFd()}{getServerFd()}}
+{\footnotesize\ttfamily int Epoll\+Net\+Engine\+::get\+Server\+Fd (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+get\+Server\+Fd -\/ получить дескриптор сервера 
+
+\begin{DoxyReturn}{Returns}
+дескриптор 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classINetEngine_ad6fe761d88aa548dfadfee2a92ed581d}{INet\+Engine}}.
+
+\mbox{\Hypertarget{classEpollNetEngine_aa1ea79e68dea1e15c9116fb5d98ad7e5}\label{classEpollNetEngine_aa1ea79e68dea1e15c9116fb5d98ad7e5}} 
+\index{EpollNetEngine@{EpollNetEngine}!sendToClient@{sendToClient}}
+\index{sendToClient@{sendToClient}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{sendToClient()}{sendToClient()}}
+{\footnotesize\ttfamily bool Epoll\+Net\+Engine\+::send\+To\+Client (\begin{DoxyParamCaption}\item[{int}]{fd,  }\item[{const std\+::string \&}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+send\+To\+Client -\/ отправить клиенту данные 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & -\/ дескриптор клиента \\
+\hline
+{\em data} & -\/ данные \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true при успешной отправке, иначе false 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classINetEngine_a17c021b92bd2377f1f725e2cd58cac90}{INet\+Engine}}.
+
+\mbox{\Hypertarget{classEpollNetEngine_ab58982c3b872cc94409f5b0d6ec2acc5}\label{classEpollNetEngine_ab58982c3b872cc94409f5b0d6ec2acc5}} 
+\index{EpollNetEngine@{EpollNetEngine}!setNonBlocking@{setNonBlocking}}
+\index{setNonBlocking@{setNonBlocking}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{setNonBlocking()}{setNonBlocking()}}
+{\footnotesize\ttfamily int Epoll\+Net\+Engine\+::set\+Non\+Blocking (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+set\+Non\+Blocking -\/ установить сокет в неблокирующий режим 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & -\/ дескриптор \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 режим утсановлен, -\/1 -\/ ошибка 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classEpollNetEngine_a8ccef0fd20d60ac5101cad0581623ca1}\label{classEpollNetEngine_a8ccef0fd20d60ac5101cad0581623ca1}} 
+\index{EpollNetEngine@{EpollNetEngine}!client\_buffers\_@{client\_buffers\_}}
+\index{client\_buffers\_@{client\_buffers\_}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{client\_buffers\_}{client\_buffers\_}}
+{\footnotesize\ttfamily std\+::map$<$int, std\+::string$>$ Epoll\+Net\+Engine\+::client\+\_\+buffers\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+buffers\+\_\+} & -\/ соответствие дескриптора клиента и его строки-\/буфера \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classEpollNetEngine_a31d92dcd314dc0adee7eae28795d27d1}\label{classEpollNetEngine_a31d92dcd314dc0adee7eae28795d27d1}} 
+\index{EpollNetEngine@{EpollNetEngine}!events\_@{events\_}}
+\index{events\_@{events\_}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{events\_}{events\_}}
+{\footnotesize\ttfamily std\+::vector$<$epoll\+\_\+event$>$ Epoll\+Net\+Engine\+::events\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em events\+\_\+} & -\/ массив структур, описывающих события \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classEpollNetEngine_a4ae7c5f17730aa71034fd938d8ac8a8e}\label{classEpollNetEngine_a4ae7c5f17730aa71034fd938d8ac8a8e}} 
+\index{EpollNetEngine@{EpollNetEngine}!on\_new\_connection\_@{on\_new\_connection\_}}
+\index{on\_new\_connection\_@{on\_new\_connection\_}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{on\_new\_connection\_}{on\_new\_connection\_}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classEpollNetEngine_a7ee6c00aeec59aec27d17447d994f7ce}{on\+New\+Connetion}} Epoll\+Net\+Engine\+::on\+\_\+new\+\_\+connection\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em переменные} & для хранения типов колбэков \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classEpollNetEngine_a8d3335de1940b1e714e05b8ef8f63f2e}\label{classEpollNetEngine_a8d3335de1940b1e714e05b8ef8f63f2e}} 
+\index{EpollNetEngine@{EpollNetEngine}!server\_fd@{server\_fd}}
+\index{server\_fd@{server\_fd}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{server\_fd}{server\_fd}}
+{\footnotesize\ttfamily int Epoll\+Net\+Engine\+::server\+\_\+fd\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em server\+\_\+fd} & -\/ переменная для хранения дескриптора сервера изначально инициализируются отрицательным значением \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classEpollNetEngine_a04d3ee6432affe52e3c110e43dacbb1f}\label{classEpollNetEngine_a04d3ee6432affe52e3c110e43dacbb1f}} 
+\index{EpollNetEngine@{EpollNetEngine}!stop\_requested\_@{stop\_requested\_}}
+\index{stop\_requested\_@{stop\_requested\_}!EpollNetEngine@{EpollNetEngine}}
+\doxysubsubsection{\texorpdfstring{stop\_requested\_}{stop\_requested\_}}
+{\footnotesize\ttfamily bool Epoll\+Net\+Engine\+::stop\+\_\+requested\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+\begin{DoxyParams}{Parameters}
+{\em stop\+\_\+requested\+\_\+} & -\/ флаг остановки движка; устанавливается true вызывом stop\+Sever() \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{EpollNetEngine_8hpp}{Epoll\+Net\+Engine.\+hpp}}\item 
+Epoll\+Net\+Engine.\+cpp\end{DoxyCompactItemize}

@@ -63,16 +63,14 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
-<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classchatServer-members.html">List of all members</a>  </div>
   <div class="headertitle">
 <div class="title">chatServer Class Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
 
-<p>The <a class="el" href="classchatServer.html" title="The chatServer - класс сервера. Принимает несколько клиентов одновременно за счёт мультиплексирования...">chatServer</a> - класс сервера. Принимает несколько клиентов одновременно за счёт мультиплексирования (epoll). Сокеты в работают в неблокирующем режиме. Рассылает входящие сообщения всем подключённым клиентам.  
+<p><a class="el" href="classchatServer.html" title="chatServer — класс контекста сервера. Реализует протокол чата (приём ника, рассылка «ник: текст»,...">chatServer</a> — класс контекста сервера. Реализует протокол чата (приём ника, рассылка «ник: текст», уведомления о подключении/отключении), ведёт список клиентов и делегирует сетевой I/O выбранному движку (<a class="el" href="classINetEngine.html" title="INetEngine - абстрактный класс, представляющий общий интерфейс работы сервера">INetEngine</a>).  
  <a href="classchatServer.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="chatServer_8hpp_source.html">chatServer.hpp</a>&gt;</code></p>
@@ -86,117 +84,102 @@ Public Member Functions</h2></td></tr>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#a8f36d3b645b8254c3e395c78d2b53aa1">run</a> ()</td></tr>
 <tr class="memdesc:a8f36d3b645b8254c3e395c78d2b53aa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">run - основной цикл ожидания клиентов для обработки <br /></td></tr>
 <tr class="separator:a8f36d3b645b8254c3e395c78d2b53aa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-methods"></a>
-Private Member Functions</h2></td></tr>
-<tr class="memitem:a793fed6d5986b30daa567856e6a86495"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#a793fed6d5986b30daa567856e6a86495">processingClient</a> (int epoll_fd, int client_fd, std::string &amp;line)</td></tr>
-<tr class="memdesc:a793fed6d5986b30daa567856e6a86495"><td class="mdescLeft">&#160;</td><td class="mdescRight">processingClient - метод обработки клиента по дескриптору  <a href="classchatServer.html#a793fed6d5986b30daa567856e6a86495">More...</a><br /></td></tr>
-<tr class="separator:a793fed6d5986b30daa567856e6a86495"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a48251998287cac34cccbfaea93efc9ed"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#a48251998287cac34cccbfaea93efc9ed">sentToAll</a> (std::vector&lt; <a class="el" href="structClientInfo.html">ClientInfo</a> &gt; &amp;<a class="el" href="classchatServer.html#a4cf3f6295fd5bf71eca31be203ec9993">clients</a>, int epoll_fd, int client_fd, std::string &amp;message)</td></tr>
-<tr class="memdesc:a48251998287cac34cccbfaea93efc9ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">sentToAll - метод рассылки сообщения всем клиентам  <a href="classchatServer.html#a48251998287cac34cccbfaea93efc9ed">More...</a><br /></td></tr>
-<tr class="separator:a48251998287cac34cccbfaea93efc9ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10ce88b38366e92443c26258563c8dbd"><td class="memItemLeft" align="right" valign="top"><a id="a10ce88b38366e92443c26258563c8dbd"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#a10ce88b38366e92443c26258563c8dbd">stopServer</a> ()</td></tr>
+<tr class="memdesc:a10ce88b38366e92443c26258563c8dbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">stopServer - остановка сервера <br /></td></tr>
+<tr class="separator:a10ce88b38366e92443c26258563c8dbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a629bf906f61d09c732e94d0523e0f448"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#a629bf906f61d09c732e94d0523e0f448">setEngine</a> (std::unique_ptr&lt; <a class="el" href="classINetEngine.html">INetEngine</a> &gt; concrete_engine)</td></tr>
+<tr class="memdesc:a629bf906f61d09c732e94d0523e0f448"><td class="mdescLeft">&#160;</td><td class="mdescRight">setEngine установить реализацию сетевого движка  <a href="classchatServer.html#a629bf906f61d09c732e94d0523e0f448">More...</a><br /></td></tr>
+<tr class="separator:a629bf906f61d09c732e94d0523e0f448"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb54286657cf595a1e8301764dc72c71"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#aeb54286657cf595a1e8301764dc72c71">handleNewConnection</a> (int fd)</td></tr>
+<tr class="memdesc:aeb54286657cf595a1e8301764dc72c71"><td class="mdescLeft">&#160;</td><td class="mdescRight">handleNewConnection - обработчик нового подключения клиента (колбэк от движка).  <a href="classchatServer.html#aeb54286657cf595a1e8301764dc72c71">More...</a><br /></td></tr>
+<tr class="separator:aeb54286657cf595a1e8301764dc72c71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6af741d30d6df265c37a46a6eb29db6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#ab6af741d30d6df265c37a46a6eb29db6">handleOnLine</a> (int fd, const std::string &amp;message)</td></tr>
+<tr class="memdesc:ab6af741d30d6df265c37a46a6eb29db6"><td class="mdescLeft">&#160;</td><td class="mdescRight">handleOnLine - обработчик, который движок вызывает, когда от клиента пришла готовая строка  <a href="classchatServer.html#ab6af741d30d6df265c37a46a6eb29db6">More...</a><br /></td></tr>
+<tr class="separator:ab6af741d30d6df265c37a46a6eb29db6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6b7e2290ea5d7f8380235e6f00c4b4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#ae6b7e2290ea5d7f8380235e6f00c4b4b">handleDisconnection</a> (int fd)</td></tr>
+<tr class="memdesc:ae6b7e2290ea5d7f8380235e6f00c4b4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">handleDisconnection — колбэк: клиент отключился (движок сообщил о закрытии сокета).  <a href="classchatServer.html#ae6b7e2290ea5d7f8380235e6f00c4b4b">More...</a><br /></td></tr>
+<tr class="separator:ae6b7e2290ea5d7f8380235e6f00c4b4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a4cf3f6295fd5bf71eca31be203ec9993"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structClientInfo.html">ClientInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#a4cf3f6295fd5bf71eca31be203ec9993">clients</a></td></tr>
 <tr class="separator:a4cf3f6295fd5bf71eca31be203ec9993"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa6994603e942fefc524cfae72791e419"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#aa6994603e942fefc524cfae72791e419">server_fd</a> = -1</td></tr>
-<tr class="separator:aa6994603e942fefc524cfae72791e419"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae2644514e05250716377ffadd1bb4dd2"><td class="memItemLeft" align="right" valign="top">sockaddr_in&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#ae2644514e05250716377ffadd1bb4dd2">server_addr</a></td></tr>
-<tr class="separator:ae2644514e05250716377ffadd1bb4dd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-static-attribs"></a>
-Static Private Attributes</h2></td></tr>
-<tr class="memitem:a6fe2dd78cff59cb6004077d632c9c7fa"><td class="memItemLeft" align="right" valign="top">static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#a6fe2dd78cff59cb6004077d632c9c7fa">buffer_size</a> = 1024</td></tr>
-<tr class="separator:a6fe2dd78cff59cb6004077d632c9c7fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0a1401f7b47077357390e855983e136"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classINetEngine.html">INetEngine</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classchatServer.html#ab0a1401f7b47077357390e855983e136">engine_</a></td></tr>
+<tr class="separator:ab0a1401f7b47077357390e855983e136"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The <a class="el" href="classchatServer.html" title="The chatServer - класс сервера. Принимает несколько клиентов одновременно за счёт мультиплексирования...">chatServer</a> - класс сервера. Принимает несколько клиентов одновременно за счёт мультиплексирования (epoll). Сокеты в работают в неблокирующем режиме. Рассылает входящие сообщения всем подключённым клиентам. </p>
+<div class="textblock"><p><a class="el" href="classchatServer.html" title="chatServer — класс контекста сервера. Реализует протокол чата (приём ника, рассылка «ник: текст»,...">chatServer</a> — класс контекста сервера. Реализует протокол чата (приём ника, рассылка «ник: текст», уведомления о подключении/отключении), ведёт список клиентов и делегирует сетевой I/O выбранному движку (<a class="el" href="classINetEngine.html" title="INetEngine - абстрактный класс, представляющий общий интерфейс работы сервера">INetEngine</a>). </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a793fed6d5986b30daa567856e6a86495"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a793fed6d5986b30daa567856e6a86495">&#9670;&nbsp;</a></span>processingClient()</h2>
+<a id="ae6b7e2290ea5d7f8380235e6f00c4b4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6b7e2290ea5d7f8380235e6f00c4b4b">&#9670;&nbsp;</a></span>handleDisconnection()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool chatServer::processingClient </td>
+          <td class="memname">void chatServer::handleDisconnection </td>
           <td>(</td>
           <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>epoll_fd</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><em>fd</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>client_fd</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::string &amp;&#160;</td>
-          <td class="paramname"><em>line</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>processingClient - метод обработки клиента по дескриптору </p>
+<p>handleDisconnection — колбэк: клиент отключился (движок сообщил о закрытии сокета). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">client_fd</td><td>- дескриптор клиента </td></tr>
-    <tr><td class="paramname">line</td><td>- накопленная строка </td></tr>
-    <tr><td class="paramname">epoll_fd</td><td>- дескриптор объекта epoll </td></tr>
+    <tr><td class="paramname">fd</td><td>Дескриптор сокета отключившегося клиента. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>- true, если клиент подключен, иначе false(recv вернул 0 или ошибку) </dd></dl>
 
 </div>
 </div>
-<a id="a48251998287cac34cccbfaea93efc9ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48251998287cac34cccbfaea93efc9ed">&#9670;&nbsp;</a></span>sentToAll()</h2>
+<a id="aeb54286657cf595a1e8301764dc72c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb54286657cf595a1e8301764dc72c71">&#9670;&nbsp;</a></span>handleNewConnection()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool chatServer::sentToAll </td>
+          <td class="memname">void chatServer::handleNewConnection </td>
           <td>(</td>
-          <td class="paramtype">std::vector&lt; <a class="el" href="structClientInfo.html">ClientInfo</a> &gt; &amp;&#160;</td>
-          <td class="paramname"><em>clients</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>epoll_fd</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><em>fd</em></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>handleNewConnection - обработчик нового подключения клиента (колбэк от движка). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>- дескриптор сокета нового клиента.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>движок вызывает его при accept(); производит добавление клиента в список и логирование. </p>
+
+</div>
+</div>
+<a id="ab6af741d30d6df265c37a46a6eb29db6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6af741d30d6df265c37a46a6eb29db6">&#9670;&nbsp;</a></span>handleOnLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void chatServer::handleOnLine </td>
+          <td>(</td>
           <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>client_fd</em>, </td>
+          <td class="paramname"><em>fd</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
           <td class="paramname"><em>message</em>&#160;</td>
         </tr>
         <tr>
@@ -205,24 +188,42 @@ Static Private Attributes</h2></td></tr>
           <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>sentToAll - метод рассылки сообщения всем клиентам </p>
+<p>handleOnLine - обработчик, который движок вызывает, когда от клиента пришла готовая строка </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">clients</td><td>- список клиентов </td></tr>
-    <tr><td class="paramname">epoll_fd</td><td>- дескриптор объекта epoll </td></tr>
-    <tr><td class="paramname">client_fd</td><td>- дескриптор клиента </td></tr>
-    <tr><td class="paramname">message</td><td>- строка сообщения </td></tr>
+    <tr><td class="paramname">fd</td><td>- дескрпитор клиента </td></tr>
+    <tr><td class="paramname">line</td><td>- строка с данными </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true при успешной отправке, иначе false </dd></dl>
+
+</div>
+</div>
+<a id="a629bf906f61d09c732e94d0523e0f448"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a629bf906f61d09c732e94d0523e0f448">&#9670;&nbsp;</a></span>setEngine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void chatServer::setEngine </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; <a class="el" href="classINetEngine.html">INetEngine</a> &gt;&#160;</td>
+          <td class="paramname"><em>concrete_engine</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>setEngine установить реализацию сетевого движка </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">engine</td><td>- указатель на движок; владение передается данному классу контекста </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -254,34 +255,6 @@ Static Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="a6fe2dd78cff59cb6004077d632c9c7fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6fe2dd78cff59cb6004077d632c9c7fa">&#9670;&nbsp;</a></span>buffer_size</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">constexpr int chatServer::buffer_size = 1024</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buffer_size</td><td>- размер буфера для чтения данных, вычисляемый на этапе компиляции </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="a4cf3f6295fd5bf71eca31be203ec9993"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4cf3f6295fd5bf71eca31be203ec9993">&#9670;&nbsp;</a></span>clients</h2>
 
@@ -310,8 +283,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ae2644514e05250716377ffadd1bb4dd2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae2644514e05250716377ffadd1bb4dd2">&#9670;&nbsp;</a></span>server_addr</h2>
+<a id="ab0a1401f7b47077357390e855983e136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0a1401f7b47077357390e855983e136">&#9670;&nbsp;</a></span>engine_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -320,7 +293,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">sockaddr_in chatServer::server_addr</td>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classINetEngine.html">INetEngine</a>&gt; chatServer::engine_</td>
         </tr>
       </table>
   </td>
@@ -331,35 +304,7 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">server_addr</td><td>переменная для хранения структуры адреса(IP + port) сокета </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="aa6994603e942fefc524cfae72791e419"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa6994603e942fefc524cfae72791e419">&#9670;&nbsp;</a></span>server_fd</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int chatServer::server_fd = -1</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">server_fd</td><td>- переменная для хранения дескриптора сервера изначально инициализируются отрицательным значением </td></tr>
+    <tr><td class="paramname">engine_</td><td>- умный указатель на конкретный движок (конкретная реализация <a class="el" href="classINetEngine.html" title="INetEngine - абстрактный класс, представляющий общий интерфейс работы сервера">INetEngine</a>) </td></tr>
   </table>
   </dd>
 </dl>

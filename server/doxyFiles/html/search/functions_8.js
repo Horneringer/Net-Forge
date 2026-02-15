@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['_7echatserver_51',['~chatServer',['../classchatServer.html#a441b4d5c618d34a2e5536a8c7d186844',1,'chatServer']]],
-  ['_7eserverlogger_52',['~ServerLogger',['../classServerLogger.html#a1d9e94d936bd24c53daf90ba16ac24be',1,'ServerLogger']]]
+  ['_7eepollnetengine_60',['~EpollNetEngine',['../classEpollNetEngine.html#afa72b2857955b85924db0fd9b6f92de9',1,'EpollNetEngine']]],
+  ['_7einetengine_61',['~INetEngine',['../classINetEngine.html#a14f5fa6cb4d0de8521abd2285d74717c',1,'INetEngine']]]
 ];
