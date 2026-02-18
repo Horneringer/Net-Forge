@@ -12,7 +12,20 @@ add_executable(server main.cpp
 					  ServerLogger.cpp
 					  INetEngine.hpp
 					  EpollNetEngine.hpp
-					  EpollNetEngine.cpp)
+					  EpollNetEngine.cpp
+					  LibeventNetEngine.hpp
+					  LibeventNetEngine.cpp)
+
+find_package(PkgConfig REQUIRED)
+
+# поиск через pkg-config
+pkg_check_modules(LIBEVENT REQUIRED libevent)
+
+# подключение заголовков
+target_include_directories(server PRIVATE ${LIBEVENT_INCLUDE_DIRS})
+
+# подключение библиотеки
+target_link_libraries(server PRIVATE ${LIBEVENT_LIBRARIES}  -levent_openssl -lssl -lcrypto)
 
 find_package(Doxygen QUIET)
 if(DOXYGEN_FOUND)

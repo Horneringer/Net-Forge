@@ -115,7 +115,7 @@ void EpollNetEngine::startServer(uint16_t port)
 		return;
 	}
 
-	ServerLogger::getInstance().logErrno("Сервер запущен и слушает");
+	ServerLogger::getInstance().log("Сервер запущен и слушает");
 
 	return;
 }
@@ -124,7 +124,7 @@ void EpollNetEngine::run()
 {
 	if (server_fd < 0)
 	{
-		ServerLogger::getInstance().logErrno("Сервер не запущен");
+		ServerLogger::getInstance().log("Сервер не запущен");
 		return;
 	}
 
@@ -177,8 +177,7 @@ void EpollNetEngine::run()
 		if (target_events < 0)
 		{
 			if (errno == EINTR)
-				ServerLogger::getInstance().logErrno(
-				  "Получен сигнал остановки");
+				ServerLogger::getInstance().log("Получен сигнал остановки");
 			else
 				ServerLogger::getInstance().logErrno("epoll_wait");
 			break;
@@ -309,7 +308,7 @@ void EpollNetEngine::run()
 		close(server_fd);
 		server_fd = -1;
 	}
-	ServerLogger::getInstance().logErrno("Сервер завершил работу");
+	ServerLogger::getInstance().log("Сервер завершил работу");
 }
 
 void EpollNetEngine::stopServer()

@@ -1,4 +1,5 @@
 #include "EpollNetEngine.hpp"
+#include "LibeventNetEngine.hpp"
 #include "ServerLogger.hpp"
 #include "chatServer.hpp"
 
@@ -20,10 +21,11 @@ int main(int argc, char* argv[])
 	 * ./server -p 7000      краткая форма
 	 */
 
-	//значение порта сервера по-умолчанию
+	//значение порта сервера по умолчанию
 	uint16_t port = 5000;
 
-	std::string backend = "epoll";
+	//значение движка по умолчанию
+	std::string backend = "libevent";
 
 	//рабор аргументов командной строки
 	for (int i = 1; i < argc; ++i)
@@ -131,6 +133,13 @@ int main(int argc, char* argv[])
 		chatServer.setEngine(std::make_unique<EpollNetEngine>(onNewConnection,
 															  onLine,
 															  onDisconnect));
+	}
+	else if (backend == "libevent")
+	{
+		chatServer.setEngine(
+		  std::make_unique<LibeventNetEngine>(onNewConnection,
+											  onLine,
+											  onDisconnect));
 	}
 	else
 	{

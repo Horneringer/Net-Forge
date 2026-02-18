@@ -1,4 +1,0 @@
-<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="node1" href="$classINetEngine.html" title="INetEngine &#45; абстрактный класс, представляющий общий интерфейс работы сервера" alt="" coords="5,5,99,32"/>
-<area shape="rect" id="node2" href="$classEpollNetEngine.html" title="EpollNetEngine — класс, представляющий конкретную реализацию сетевого движка на базе epoll (Linux)." alt="" coords="147,5,268,32"/>
-</map>

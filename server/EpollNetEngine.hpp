@@ -5,14 +5,14 @@
  * @brief Серверный двидок на epoll
  *
  * @section includes Подключаемые заголовки
- * - <cerrno> - средства для обработки сигналов, передаваемых ОС(SIGINT,
+ * - <csignal> - средства для обработки сигналов, передаваемых ОС(SIGINT,
  * SIGSEGV, SIGABRT и т.д.)
  * - <cstring>     — для текста ошибки (std::strerror)
  * - <fcntl.h>     - для управления открытым дескриптором
  * - <functional>
  * - <netinet/in.h> — для работы со структурой адреса сокета
- * - <sys/epoll.h> - для работы с epoll
- * - <unistd.h>    — для использования системных вызовов (close и др.)
+ * - <sys/epoll.h>  - для работы с epoll
+ * - <unistd.h>     — для использования системных вызовов (close и др.)
  */
 
 #include "INetEngine.hpp"

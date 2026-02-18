@@ -25,7 +25,7 @@ bool chatServer::startServer(uint16_t port)
 void chatServer::run()
 {
 	if (!engine_)
-		ServerLogger::getInstance().logErrno("Движок не установлен");
+		ServerLogger::getInstance().log("Движок не установлен");
 	engine_->run();
 }
 
@@ -33,7 +33,7 @@ void chatServer::stopServer()
 {
 	if (!engine_)
 		return;
-	ServerLogger::getInstance().logErrno("Cервер  остановлен");
+	ServerLogger::getInstance().log("Cервер  остановлен");
 	engine_->stopServer();
 }
 
@@ -55,7 +55,7 @@ void chatServer::handleNewConnection(int fd)
 	client.nickname.clear();
 	clients.push_back(client);
 
-	ServerLogger::getInstance().logErrno("Клиент подключился");
+	ServerLogger::getInstance().log("Клиент подключился");
 }
 
 void chatServer::handleOnLine(int fd, const std::string& message)
@@ -150,7 +150,7 @@ void chatServer::handleDisconnection(int fd)
 
 		if (!engine_->sendToClient(it_broadcast->client_fd, disconnect_notify))
 		{
-			ServerLogger::getInstance().logErrno("sendToClient");
+			ServerLogger::getInstance().log("sendToClient");
 			engine_->closeClient(it_broadcast->client_fd);
 			it_broadcast = clients.erase(it_broadcast);
 		}
@@ -161,5 +161,5 @@ void chatServer::handleDisconnection(int fd)
 	}
 	clients.erase(it);
 
-	ServerLogger::getInstance().logErrno("Клиент отключился");
+	ServerLogger::getInstance().log("Клиент отключился");
 }

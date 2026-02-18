@@ -68,3 +68,10 @@ Thumbs.db
 logs/
 *.tmp
 tmp/
+
+server/ssl_certificate/
+
+# Doxygen — сгенерированная документация
+server/doxyFiles/
+client/doxyFiles/
+client/extra_lang_headers/

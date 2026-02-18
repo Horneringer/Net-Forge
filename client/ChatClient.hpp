@@ -1,6 +1,17 @@
 #pragma once
 
+/*!
+ * @file ChatClient.hpp
+ * @brief Клиент для чата
+ *
+ * @section includes Подключаемые заголовки
+ * - <QSslSocket> - для создания защищенных SSL/TLS соединений
+ * - <QTcpSocket> - для создания соединения клиента и сервера, работающего по
+ * протоколу TCP
+ */
+
 #include <QObject>
+#include <QSslSocket>
 #include <QTcpSocket>
 
 /*!
@@ -122,7 +133,15 @@ public slots:
 
 private slots:
 
+	/*!
+	 * @brief onErrorOccurred - слот, реагирующий на возникновение ошибки на
+	 * дескрипторе
+	 */
 	void onErrorOccurred(QAbstractSocket::SocketError);
+	/*!
+	 * @brief ignoreSslErrors - слот, инициирующей игнорирование ошибок ssl
+	 */
+	void ignoreSslErrors(const QList<QSslError>&);
 
 private:
 
@@ -135,8 +154,9 @@ private:
 	/*! @param is_connected - флаг подключения клиента*/
 	bool is_connected = false;
 
-	/*! @param client_fd - указатель на сокет клиента*/
-	QTcpSocket* client_fd;
+	/*! @param client_fd - указатель на ssl сокет клиента*/
+	// QTcpSocket* client_fd;
+	QSslSocket* client_fd;
 
 	/*! @param read_buffer - буфер для накопления данных между вызывами*/
 	QByteArray read_buffer;

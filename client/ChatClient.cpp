@@ -7,7 +7,8 @@ ChatClient::ChatClient(QObject* parent)
 	last_error.clear();
 
 	//создание объекта сокета, QObject является родителем
-	client_fd = new QTcpSocket(this);
+	client_fd = new QSslSocket(this);
+	// client_fd = new QTcpSocket(this);
 
 	connect(client_fd, &QTcpSocket::connected, this, &ChatClient::onConnected);
 	connect(client_fd,
@@ -17,20 +18,19 @@ ChatClient::ChatClient(QObject* parent)
 
 	connect(client_fd, &QTcpSocket::readyRead, this, &ChatClient::onReadyRead);
 
-	// Подключение сигнала об ошибке сокета к слоту onErrorOccurred.
-	// QOverload задаёт перегрузку сигнала с параметром SocketError (без него
-	// компилятор не может выбрать нужную)
-
-	//	connect(
-	//	  client_fd,
-	//	  QOverload<QAbstractSocket::SocketError>::of(&QTcpSocket::errorOccurred),
-	//	  this,
-	//	  &ChatClient::onErrorOccured);
-
+	//подключение сигнала об ошибке сокета к слоту onErrorOccurred.
 	connect(client_fd,
 			&QAbstractSocket::errorOccurred,
 			this,
 			&ChatClient::onErrorOccurred);
+
+	//при любых ошибках SSL во время "рукопожатия" продолжить соединение(если
+	//вдруг самоподписанный сертификат не прошёл проверку)
+	// qOverload - указывает компилятору на нужный вариант перегрузки сигнала
+	connect(client_fd,
+			qOverload<const QList<QSslError>&>(&QSslSocket::sslErrors),
+			this,
+			&ChatClient::ignoreSslErrors);
 }
 
 ChatClient::~ChatClient() {}
@@ -56,7 +56,9 @@ void ChatClient::connectToServer(const QString& host, quint16 port)
 		return;
 	}
 
-	client_fd->connectToHost(host, use_port);
+	// client_fd->connectToHost(host, use_port);
+	//при подключение инициировать ssl "рукопожатие" с сервером
+	client_fd->connectToHostEncrypted(host, use_port);
 }
 
 void ChatClient::disconnectFromServer()
@@ -158,6 +160,11 @@ void ChatClient::onErrorOccurred(QAbstractSocket::SocketError)
 
 	//сигнал о возникновении ошибки, по нему QML отобразит диалог с текстом
 	emit errorOccurred(client_fd->errorString());
+}
+
+void ChatClient::ignoreSslErrors(const QList<QSslError>&)
+{
+	client_fd->ignoreSslErrors();
 }
 
 void ChatClient::setLastError(const QString& text)
