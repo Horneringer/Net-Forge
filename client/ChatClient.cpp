@@ -67,6 +67,14 @@ void ChatClient::disconnectFromServer()
 		return;
 
 	client_fd->disconnectFromHost();
+
+	// NOTE: закрывает соединение по таймауту, если оно не закрылось сразу;
+	// костыль для реализации сервера на libuv
+	QTimer::singleShot(1, this, [this]() {
+		if (client_fd
+			&& client_fd->state() != QAbstractSocket::UnconnectedState)
+			client_fd->abort();
+	});
 }
 
 void ChatClient::sendMessage(const QString& text)

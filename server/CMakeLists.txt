@@ -14,18 +14,26 @@ add_executable(server main.cpp
 					  EpollNetEngine.hpp
 					  EpollNetEngine.cpp
 					  LibeventNetEngine.hpp
-					  LibeventNetEngine.cpp)
+					  LibeventNetEngine.cpp
+					  LibuvNetEngine.hpp
+					  LibuvNetEngine.cpp)
 
 find_package(PkgConfig REQUIRED)
 
-# поиск через pkg-config
-pkg_check_modules(LIBEVENT REQUIRED libevent)
 
+# поиск через pkg-config
+
+#libevent
+pkg_check_modules(LIBEVENT REQUIRED libevent)
 # подключение заголовков
 target_include_directories(server PRIVATE ${LIBEVENT_INCLUDE_DIRS})
-
 # подключение библиотеки
 target_link_libraries(server PRIVATE ${LIBEVENT_LIBRARIES}  -levent_openssl -lssl -lcrypto)
+
+#libuv
+pkg_check_modules(LIBUV REQUIRED libuv)
+target_include_directories(server PRIVATE ${LIBUV_INCLUDE_DIRS})
+target_link_libraries(server PRIVATE ${LIBUV_LIBRARIES})
 
 find_package(Doxygen QUIET)
 if(DOXYGEN_FOUND)

@@ -1,5 +1,6 @@
 #include "EpollNetEngine.hpp"
 #include "LibeventNetEngine.hpp"
+#include "LibuvNetEngine.hpp"
 #include "ServerLogger.hpp"
 #include "chatServer.hpp"
 
@@ -110,7 +111,7 @@ int main(int argc, char* argv[])
 
 	logger.logErrno("Старт сервера...");
 
-	//объвление колбэков
+	//объявление колбэков
 	//лямбда «привязана» к объекту chatServer по ссылке
 	//при вызове колбэка движок передаёт нужные аргументы в каждую
 	auto onNewConnection = [&chatServer](int fd) {
@@ -124,6 +125,7 @@ int main(int argc, char* argv[])
 	auto onDisconnect = [&chatServer](int fd) {
 		chatServer.handleDisconnection(fd);
 	};
+
 	//установка конкретной реализации серверного движка
 	//конструирование умного указателя на объект и установка колбэков на события
 
@@ -140,6 +142,12 @@ int main(int argc, char* argv[])
 		  std::make_unique<LibeventNetEngine>(onNewConnection,
 											  onLine,
 											  onDisconnect));
+	}
+	else if (backend == "libuv")
+	{
+		chatServer.setEngine(std::make_unique<LibuvNetEngine>(onNewConnection,
+															  onLine,
+															  onDisconnect));
 	}
 	else
 	{

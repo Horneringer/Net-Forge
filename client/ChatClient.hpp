@@ -13,6 +13,7 @@
 #include <QObject>
 #include <QSslSocket>
 #include <QTcpSocket>
+#include <QTimer>
 
 /*!
  * @brief ChatClient - класс клиента. Подключение к серверу с помощью

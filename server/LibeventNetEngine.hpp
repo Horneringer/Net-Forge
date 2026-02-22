@@ -155,7 +155,7 @@ private:
 	 */
 	struct event* ev;
 
-	/*! @brief bufferevents - набор клиентских дескрипторов и связанных с ними
+	/*! @param bufferevents - набор клиентских дескрипторов и связанных с ними
 	 * событиями*/
 	std::unordered_map<int, struct bufferevent*> bufferevents;
 

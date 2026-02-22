@@ -413,9 +413,18 @@ void LibeventNetEngine::event_cb(bufferevent* bev, short flags, void* user_data)
 
 	else if (flags & BEV_EVENT_CONNECTED)
 	{
+		auto ssl = bufferevent_openssl_get_ssl(bev);
+
+		//получить состояние соединения(зашифровано или нет)
+		int cipher_state = SSL_is_init_finished(ssl);
+
+		if (cipher_state == 0)
+			ServerLogger::getInstance().log("Соединение не зашифровано");
+		else
+			ServerLogger::getInstance().log("Соединение зашифровано");
 		//вызов обработчика нового подключения
+		engine->on_new_connection_(fd);
 	}
-	engine->on_new_connection_(fd);
 }
 
 void LibeventNetEngine::sig_cb(evutil_socket_t sig, short flag, void* user_data)
