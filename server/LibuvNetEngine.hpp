@@ -1,5 +1,16 @@
 #pragma once
 
+/*!
+ * @file LibeventNetEngine.hpp
+ * @brief Серверный движок, реализованный с помощью библиотеки libuv
+ *
+ * @section includes Подключаемые заголовки
+ * - <openssl/err.h> - для диагностики и расшифровки ошибок, возникающих внутри
+ * функций OpenSSL
+ * - <openssl/ssl.h> - для реализации протоколов SSL и TLS
+ * - <uv.h> - для работы с циклом событий libuv и асинхронного ввода-вывода
+ */
+
 #include "INetEngine.hpp"
 #include "ServerLogger.hpp"
 

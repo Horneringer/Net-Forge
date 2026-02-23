@@ -7,7 +7,8 @@ namespace
 struct ClientCtx
 {
 	LibuvNetEngine* engine;
-	int				fd;
+
+	int fd;
 
 	//один объект ssl на клиента
 	SSL* ssl = nullptr;
@@ -420,7 +421,14 @@ LibuvNetEngine::LibuvNetEngine(onNewConnetion on_new_connection,
 		ServerLogger::getInstance().logErrno("uv_loop_init");
 }
 
-LibuvNetEngine::~LibuvNetEngine() {}
+LibuvNetEngine::~LibuvNetEngine()
+{
+	//освобождение внутренних ресурсов "петли"
+	uv_loop_close(loop_);
+
+	//освобождение памяти под сам объект "петли"
+	delete loop_;
+}
 
 void LibuvNetEngine::startServer(uint16_t port)
 {
@@ -568,8 +576,6 @@ int LibuvNetEngine::getServerFd() const
 
 void LibuvNetEngine::closeClient(int fd)
 {
-	ServerLogger::getInstance().log("closeClient fd=" + std::to_string(fd)
-									+ "\n");
 	//поиск пары
 	auto it = handles.find(fd);
 
@@ -610,8 +616,6 @@ bool LibuvNetEngine::sendToClient(int fd, const std::string& data)
 		  + " ssl_err=" + std::to_string(ssl_err)
 		  + " handshake_done=" + std::to_string(clctx->handshake_done) + "\n");
 		return false;
-		//		ServerLogger::getInstance().log("SSL_write failed\n");
-		//		return false;
 	}
 
 	if (BIO_pending(clctx->wbio) <= 0)
