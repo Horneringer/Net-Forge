@@ -1,3 +1,4 @@
+#include "AsioNetEngine.hpp"
 #include "EpollNetEngine.hpp"
 #include "LibeventNetEngine.hpp"
 #include "LibuvNetEngine.hpp"
@@ -26,7 +27,7 @@ int main(int argc, char* argv[])
 	uint16_t port = 5000;
 
 	//значение движка по умолчанию
-	std::string backend = "libevent";
+	std::string backend = "asio"; /*"libevent";*/
 
 	//рабор аргументов командной строки
 	for (int i = 1; i < argc; ++i)
@@ -109,7 +110,7 @@ int main(int argc, char* argv[])
 
 	chatServer chatServer;
 
-	logger.logErrno("Старт сервера...");
+	logger.log("Старт сервера...");
 
 	//объявление колбэков
 	//лямбда «привязана» к объекту chatServer по ссылке
@@ -148,6 +149,12 @@ int main(int argc, char* argv[])
 		chatServer.setEngine(std::make_unique<LibuvNetEngine>(onNewConnection,
 															  onLine,
 															  onDisconnect));
+	}
+	else if (backend == "asio")
+	{
+		chatServer.setEngine(std::make_unique<AsioNetEngine>(onNewConnection,
+															 onLine,
+															 onDisconnect));
 	}
 	else
 	{

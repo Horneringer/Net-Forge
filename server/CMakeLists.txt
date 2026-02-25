@@ -16,7 +16,9 @@ add_executable(server main.cpp
 					  LibeventNetEngine.hpp
 					  LibeventNetEngine.cpp
 					  LibuvNetEngine.hpp
-					  LibuvNetEngine.cpp)
+					  LibuvNetEngine.cpp
+					  AsioNetEngine.hpp
+					  AsioNetEngine.cpp)
 
 find_package(PkgConfig REQUIRED)
 
@@ -34,6 +36,17 @@ target_link_libraries(server PRIVATE ${LIBEVENT_LIBRARIES}  -levent_openssl -lss
 pkg_check_modules(LIBUV REQUIRED libuv)
 target_include_directories(server PRIVATE ${LIBUV_INCLUDE_DIRS})
 target_link_libraries(server PRIVATE ${LIBUV_LIBRARIES})
+
+#asio
+find_package(Boost REQUIRED COMPONENTS system)
+find_package(Threads REQUIRED)
+find_package(OpenSSL REQUIRED)
+target_link_libraries(server PRIVATE
+	Boost::headers
+	Boost::system
+	Threads::Threads
+	OpenSSL::SSL
+)
 
 find_package(Doxygen QUIET)
 if(DOXYGEN_FOUND)
