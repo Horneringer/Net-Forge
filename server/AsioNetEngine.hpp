@@ -10,6 +10,16 @@
  * - <boost/asio/ssl.hpp> - для поддержки SSL/TLS
  * - <boost/asio/ssl/stream.hpp> - для реализации защищенного соединения поверх
  * TCP
+ * - <nlohmann/json.hpp> - для работы с форматом данных JSON
+ * - <boost/beast/core.hpp> - для работы с сетевыми протоколами HTTP
+ * и WebSocket поверх Boost.Asio
+ * - <boost/beast/http.hpp> - инструменты для работы с протоколом HTTP
+ * - <boost/beast/ssl.hpp> - для реализации защищенного соединения поверх HTTP
+ * - <boost/beast/websocket.hpp> - для реализации протокола WebSocket,
+ * работающего поверх TCP
+ * - <boost/beast/websocket/ssl.hpp> - реализации безопасных
+ * WebSocket-соединений (wss://)
+ * - <nlohmann/json.hpp> - работы с данными в формате JSON
  */
 
 #include "INetEngine.hpp"
@@ -19,11 +29,38 @@
 #include <boost/asio/signal_set.hpp>
 #include <boost/asio/ssl.hpp>
 #include <boost/asio/ssl/stream.hpp>
+#include <boost/beast/core.hpp>
+#include <boost/beast/http.hpp>
+#include <boost/beast/ssl.hpp>
+#include <boost/beast/websocket.hpp>
+#include <boost/beast/websocket/ssl.hpp>
+#include <deque>
+#include <nlohmann/json.hpp>
+#include <queue>
+#include <set>
+#include <unordered_set>
 
-/*! @namespace алиас сокета протокола tcp*/
-using boost::asio::ip::tcp;
 namespace ssl	= boost::asio::ssl;
+namespace beast = boost::beast;
+namespace http	= beast::http;
+namespace ws	= beast::websocket;
+
+/*! алиас сокета протокола tcp*/
+using boost::asio::ip::tcp;
+/*! алиас обёртки ssl над сокетом tcp*/
 using SslSocket = ssl::stream<tcp::socket>;
+/*! алиас обёртки websocket-соединения над ssl сокетом*/
+using WsStream	= beast::websocket::stream<SslSocket>;
+
+/*!
+ * @brief The StoredMessage struct - структура сообщения клиента
+ */
+struct StoredMessage
+{
+	uint64_t	id;
+	std::string nickname;
+	std::string text;
+};
 
 class AsioNetEngine : public INetEngine
 {
@@ -101,6 +138,52 @@ private:
 	 */
 	void startRead(const std::shared_ptr<SslSocket>& socket);
 
+	/*!
+	 * @brief startHttpRead - асинхронный метод чтения HTTP запроса
+	 * @param socket - клиентский сокет
+	 */
+	void startHttpRead(const std::shared_ptr<SslSocket>& socket);
+
+	/*!
+	 * @brief buildHttpResponse - формирование статуса и тела ответа
+	 * @param method - тип запроса
+	 * @param target - путь запроса
+	 * @param body - тело запроса
+	 * @return
+	 */
+	std::pair<std::string, std::string> buildHttpResponse(
+	  const std::string& method,
+	  const std::string& target,
+	  const std::string& body);
+
+	/*!
+	 * @brief startWebSocketSession - метод запуска websocket сессии
+	 * @param fd - дескриптор клиента
+	 */
+	void startWebSocketSession(int fd);
+
+	/*!
+	 * @brief handleFirstRequest - метод разбора первого HTTP‑запроса через
+	 * Beast
+	 * @param socket - ssl сокет
+	 */
+	void handleFirstRequest(const std::shared_ptr<SslSocket>& socket);
+
+	/*!
+	 * @brief scheduleNextWebSocketRead - метод запускающий чтение из Websocket
+	 * и или откладывающий его, если очередь на запись не пуста
+	 * @param fd - дескриптор клиента
+	 */
+	void scheduleNextWebSocketRead(int fd);
+
+	/*!
+	 * @brief doNextWsWrite - метод отправляет пачку данных из очереди и в
+	 * колбэке решает: отправить следующий или закончить
+	 * @param fd - дескриптор клиента
+	 * @param ws - Websocket соединение
+	 */
+	void doNextWsWrite(int fd, const std::shared_ptr<WsStream>& ws);
+
 	/*! @param переменные для хранения типов колбэков*/
 	onNewConnetion on_new_connection_;
 	onLine		   on_line_;
@@ -129,4 +212,35 @@ private:
 	/*! @param signals_ - указатель на объект, который подписывается на
 	 * сигналы*/
 	std::unique_ptr<boost::asio::signal_set> signals_;
+
+	/*! @param sessions_ - отображение номера сессии в имя/ник*/
+	std::map<std::string, std::string> sessions_;
+
+	/*! @param nicknames_ - занятые ники*/
+	std::set<std::string> nicknames_;
+
+	/*! @param session_id_counter_ - атомарный счетчик для сессий*/
+	std::atomic<uint64_t> session_id_counter_{0};
+
+	/*! @param ws_nicknames_ - WebSocket и связанное с ним имя/ник*/
+	std::map<std::shared_ptr<WsStream>, std::string> ws_nicknames_;
+
+	/*! @param messages_ - двусторонняя очередь для сообщений*/
+	std::deque<StoredMessage> messages_;
+
+	/*! @param атомарный счетчик сообщений*/
+	std::atomic<uint64_t> message_id_counter_{0};
+
+	/*! @param ws_clients_ - дескриптор клиента и соответствующий ему
+	 * WebSocket*/
+	std::unordered_map<int, std::shared_ptr<WsStream>> ws_clients_;
+
+	/*! @param write_queue - очередь сообщений для дескриптора*/
+	std::unordered_map<int, std::queue<std::string>> write_queues;
+
+	/*! @param ws_write_in_progress_ - флаг состояния записи для дескриптора*/
+	std::unordered_map<int, bool> ws_write_in_progress_;
+
+	/*! @param ws_pending_read_ - набор дескрипторов, которые ожидают чтения*/
+	std::unordered_set<int> ws_pending_read_;
 };

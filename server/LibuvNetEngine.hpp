@@ -22,6 +22,10 @@
 #include <openssl/ssl.h>
 #include <uv.h>
 
+/*!
+ * @brief LibuvNetEngine - класс, представляющий реализацию сетевого движка на
+ * базе libuv. Поддерживает шифрование SSL/TLS
+ */
 class LibuvNetEngine : public INetEngine
 
 {

@@ -15,7 +15,7 @@ namespace
 static volatile sig_atomic_t running = 1;
 
 /*!
- * @brief singIngHandler - обработчик сигнала от ОС, вызываемый ассинхронно
+ * @brief singIngHandler - обработчик сигнала от ОС, вызываемый асинхронно
  * @param принимаемый сигнал
  */
 void sigIntHandler(int)

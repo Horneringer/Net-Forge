@@ -21,6 +21,10 @@
 #include <sstream>
 #include <system_error>
 
+/*!
+ * @brief ServerLogger - класс, использующийся для логирования состояния и
+ * ошибок во время работы сервера. Реализован через Singleton
+ */
 class ServerLogger
 {
 public:

@@ -48,6 +48,9 @@ target_link_libraries(server PRIVATE
 	OpenSSL::SSL
 )
 
+find_package(nlohmann_json CONFIG REQUIRED)
+target_link_libraries(server PRIVATE nlohmann_json::nlohmann_json)
+
 find_package(Doxygen QUIET)
 if(DOXYGEN_FOUND)
 	set(DOXYGEN_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/doc)
