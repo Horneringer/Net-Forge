@@ -59,6 +59,10 @@ void AsioNetEngine::startServer(uint16_t port)
 		return;
 	}
 
+	//сохранить значение низкоуровнего сокета(автоматически выставляется в
+	//неблокирующий режим при асинхронных вызывах)
+	server_fd_ = acceptor_->native_handle();
+
 	//опция, позволяющая переиспользовать порт повторно
 	acceptor_->set_option(tcp::acceptor::reuse_address(true), ec);
 	if (ec)
@@ -103,7 +107,7 @@ void AsioNetEngine::startServer(uint16_t port)
 
 	ServerLogger::getInstance().log("Сервер запущен и слушает");
 
-	startAccept();
+	// startAccept();
 
 	return;
 }
@@ -112,6 +116,24 @@ void AsioNetEngine::run()
 {
 	//запуск цикла событий в потоке
 	io_context_->run();
+}
+
+void AsioNetEngine::runWorker(int ipc_fd)
+{
+	// WARNING : слудует обязательно уведомить io_context о том, что мы в
+	// дочернем процессе, иначе сервер зависнет на первой же обработке
+	io_context_->notify_fork(boost::asio::io_context::fork_child);
+
+	//если дескриптор валидный
+	if (ipc_fd >= 0)
+		//режим мастер + воркер : приём только по IPC
+		startReceivingFds(ipc_fd);
+	else
+	{
+		//иначе 1 процесс и приём на порту
+		startAccept();
+		run();
+	}
 }
 
 void AsioNetEngine::stopServer()
@@ -139,7 +161,7 @@ void AsioNetEngine::stopServer()
 
 int AsioNetEngine::getServerFd() const
 {
-	return 0;
+	return server_fd_;
 }
 
 void AsioNetEngine::closeClient(int fd)
@@ -1013,7 +1035,9 @@ void AsioNetEngine::handleFirstRequest(const std::shared_ptr<SslSocket>& socket)
 void AsioNetEngine::scheduleNextWebSocketRead(int fd)
 {
 	if (!ws_write_in_progress_[fd] && write_queues[fd].empty())
-		startWebSocketSession(fd);
+		//поставить в очередь для event loop вместо прямого вызова, позволяет
+		//завершиться дургому колбэку и не вызвать assertion из их конфликта
+		io_context_->post([this, fd]() { startWebSocketSession(fd); });
 	else
 		ws_pending_read_.insert(fd);
 }
@@ -1029,7 +1053,8 @@ void AsioNetEngine::doNextWsWrite(int fd, const std::shared_ptr<WsStream>& ws)
 		ws_write_in_progress_[fd] = false;
 		//проверка ожидается ли чтение
 		if (ws_pending_read_.erase(fd) > 0)
-			startWebSocketSession(fd);
+			//поставить в очередь для event loop
+			io_context_->post([this, fd]() { startWebSocketSession(fd); });
 		return;
 	}
 	//запуск записи для следующей пачки данных
@@ -1056,4 +1081,92 @@ void AsioNetEngine::doNextWsWrite(int fd, const std::shared_ptr<WsStream>& ws)
 						}
 						doNextWsWrite(fd, ws);
 					});
+}
+
+void AsioNetEngine::startReceivingFds(int ipc_fd)
+{
+	//фиктивный таймер, который никогда не истечёт
+	auto timer = std::make_shared<boost::asio::steady_timer>(*io_context_);
+	timer->expires_at(boost::asio::steady_timer::time_point::max());
+	// никогда не вызовется
+	timer->async_wait([timer](boost::system::error_code) {});
+
+	//поток для чтения дескрипторов
+	std::thread reader(
+
+	  [this, ipc_fd]() {
+		  char buf[64];
+		  //переменная, в которую сохраним считанный дескриптор клиента
+		  int  fd = -1;
+		  for (;;)
+		  {
+			  auto resSize = readFd(ipc_fd, buf, sizeof(buf), &fd);
+			  //при ошибке чтения или некоректном fd завершаем цикл
+			  if (resSize < 0)
+			  {
+				  ServerLogger::getInstance().log("readFd error");
+				  break;
+			  }
+
+			  if (fd < 0)
+			  {
+				  // сообщение получено, но fd не передан — пропустить и
+				  // попробовать следующее
+				  ServerLogger::getInstance().log(
+					"readFd:fd не передан в сообщении");
+				  continue;
+			  }
+
+			  ServerLogger::getInstance().log("Воркер получил fd="
+											  + std::to_string(fd));
+
+			  int fd_to_pass = fd;
+			  //ставим обработку полученного дескриптора в очередь
+			  io_context_->post(
+				[this, fd_to_pass]() { onClientFdReceived(fd_to_pass); });
+		  }
+		  //при выходе остановить io_context
+		  io_context_->stop();
+	  });
+	//отстоединяем поток
+	reader.detach();
+
+	//запуск event loop
+	io_context_->run();
+}
+
+void AsioNetEngine::onClientFdReceived(int fd)
+{
+	ServerLogger::getInstance().log("onClientFdReceived fd="
+									+ std::to_string(fd));
+	boost::system::error_code ec;
+
+	tcp::socket socket(*io_context_);
+
+	//отдаём сокету во владение полученный дескриптор
+	socket.assign(tcp::v4(), fd, ec);
+
+	if (ec)
+	{
+		ServerLogger::getInstance().logErrno("assign(fd): " + ec.message());
+		::close(fd);
+		return;
+	}
+
+	auto ssl_socket = std::make_shared<SslSocket>(std::move(socket), *ssl_ctx_);
+
+	ssl_socket->async_handshake(
+	  ssl::stream_base::server,
+	  [this, ssl_socket](const boost::system::error_code& ec_hs) {
+		  if (ec_hs)
+		  {
+			  ServerLogger::getInstance().logErrno("handshake: "
+												   + ec_hs.message());
+			  return;
+		  }
+		  int fd = ssl_socket->lowest_layer().native_handle();
+		  client_sockets_.insert(std::make_pair(fd, ssl_socket));
+		  clients_buffers_[fd];
+		  handleFirstRequest(ssl_socket);
+	  });
 }

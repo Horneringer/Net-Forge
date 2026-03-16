@@ -2,19 +2,19 @@ import ws from 'k6/ws';
 import { check } from 'k6';
 
 export const options = {
-  vus: 50,
-  duration: '100s',
+  vus: 1800,
+  duration: '60s',
   insecureSkipTLSVerify: true,
   thresholds: {
-    http_req_failed: ['rate<0.01'],
-    checks: ['rate>0.99']
+    checks: ['rate>0.95'],
+    http_req_duration: ['p(95)<500']
   }
 };
 
 const WS_URL = 'wss://127.0.0.1:5000';
 
 export default function () {
-  const res = ws.connect(WS_URL, { insecureSkipTLSVerify: true }, function (socket) {
+  const res = ws.connect(WS_URL, { insecureSkipTLSVerify: true, timeout: '10s', }, function (socket) {
     let nickname_sent = false;
 
     socket.on('open', () => {

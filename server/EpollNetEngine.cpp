@@ -6,8 +6,6 @@ using namespace std;
 
 namespace
 {
-// ServerLogger& logger = ServerLogger::getInstance();
-
 /*!
  * @param running - флаг отвечающий за работу/выключение сервера
  * значение меняется атомарно(без прерываний) в обработчике

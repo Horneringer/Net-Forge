@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cassert>
 #include <iostream>
 #include <stdint.h>
 
@@ -26,6 +27,18 @@ public:
 	 * @brief run - чисто виртуальный метод работы сервера с клиентами
 	 */
 	virtual void run() = 0;
+
+	/*!
+	 * @brief runWorker - виртуальный метод асинхронной обработки
+	 * соединений из воркер-процесса
+	 * @param ips_fd - дескриптор Unix-сокета
+	 */
+	virtual void runWorker(int ips_fd)
+	{
+		//выкинуть предупреждение, если метод будет вызван где-то кроме класса
+		// Asio-движка
+		assert(false && "Method runWorker() must be implemented if called!");
+	}
 
 	/*!
 	 * @brief stopServer - чисто виртуальный метод остановки сервера

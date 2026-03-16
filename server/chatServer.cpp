@@ -13,7 +13,7 @@ bool chatServer::startServer(uint16_t port)
 	if (!engine_)
 		return false;
 	//вызов идёт по указателю на интерфейс (INetEngine). Реально лежит объект
-	//конкретного типа (EpollNetEngine), поэтому вызывается нужная реализация, в
+	//конкретного типа движка, поэтому вызывается нужная реализация, в
 	//которой выполняется socket/bind/listen и заполняется server_fd_ внутри
 	//движка
 	engine_->startServer(port);
@@ -29,12 +29,28 @@ void chatServer::run()
 	engine_->run();
 }
 
+bool chatServer::runWorker(int ipc_fd)
+{
+	if (!engine_)
+	{
+		ServerLogger::getInstance().log("Движок не установлен");
+		return false;
+	}
+	engine_->runWorker(ipc_fd);
+	return true;
+}
+
 void chatServer::stopServer()
 {
 	if (!engine_)
 		return;
 	ServerLogger::getInstance().log("Cервер  остановлен");
 	engine_->stopServer();
+}
+
+int chatServer::getServerFd()
+{
+	return engine_->getServerFd();
 }
 
 void chatServer::setEngine(std::unique_ptr<INetEngine> concrete_engine)

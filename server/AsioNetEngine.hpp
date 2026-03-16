@@ -38,6 +38,7 @@
 #include <nlohmann/json.hpp>
 #include <queue>
 #include <set>
+#include <thread>
 #include <unordered_set>
 
 namespace ssl	= boost::asio::ssl;
@@ -61,6 +62,10 @@ struct StoredMessage
 	std::string nickname;
 	std::string text;
 };
+
+/*! Определена в main.cpp. Используется для приёма дескриптора от мастер
+ * процесса по Unix-сокету*/
+extern ssize_t readFd(int ipc_socket, void* buf, ssize_t buf_len, int* fd);
 
 class AsioNetEngine : public INetEngine
 {
@@ -101,6 +106,13 @@ public:
 	 * libevent
 	 */
 	void run() override;
+
+	/*!
+	 * @brief runWorker - метод асинхронной обработки соединений из
+	 * воркер-процесса
+	 * @param ipc_fd - дескриптор Unix-сокета
+	 */
+	void runWorker(int ipc_fd) override;
 
 	/*!
 	 * @brief stopServer - метод остановки сервера на libevent
@@ -184,6 +196,20 @@ private:
 	 */
 	void doNextWsWrite(int fd, const std::shared_ptr<WsStream>& ws);
 
+	/*!
+	 * @brief startReceivingFds - метод приёма дескрипторов клиента от
+	 * мастер-процесса в отдельном потоке; запуск основного цикла событий
+	 * @param ipc_fd - дескриптор Unix-сокета
+	 */
+	void startReceivingFds(int ipc_fd);
+
+	/*!
+	 * @brief onClientFdReceived - метод обработки принятого по IPC клиентского
+	 * дескриптора
+	 * @param fd - дескриптор клиента
+	 */
+	void onClientFdReceived(int fd);
+
 	/*! @param переменные для хранения типов колбэков*/
 	onNewConnetion on_new_connection_;
 	onLine		   on_line_;
@@ -243,4 +269,6 @@ private:
 
 	/*! @param ws_pending_read_ - набор дескрипторов, которые ожидают чтения*/
 	std::unordered_set<int> ws_pending_read_;
+
+	int server_fd_;
 };

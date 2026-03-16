@@ -56,9 +56,23 @@ public:
 	void run();
 
 	/*!
+	 * @brief runWorker - запуск асинхронной обработки соединений из
+	 * воркер-процесса
+	 * @param fd - дескриптор Unix-сокета
+	 * @return true - успех, false - неудача
+	 */
+	bool runWorker(int ips_fd);
+
+	/*!
 	 * @brief stopServer - остановка сервера
 	 */
 	void stopServer();
+
+	/*!
+	 * @brief getServerFd - получить дескриптор серверного сокета
+	 * @return дескриптор
+	 */
+	int getServerFd();
 
 	/*!
 	 * @brief setEngine установить реализацию сетевого движка
